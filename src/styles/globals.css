@@ -2,6 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
+
 @layer base {
   /* PRESET */
   :root {
@@ -76,6 +77,7 @@
     --watermark-color: #00000040;
 
     --text-color: #000000d9; /* 0, 0%, 0%, 0.85 */
+    --sub-text-color: #00000073;
   }
 }
 

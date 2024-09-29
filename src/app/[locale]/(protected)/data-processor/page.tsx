@@ -7,7 +7,7 @@ const DataProcessorPage = () => {
   return (
     <>
       <ContentHeader />
-      <div className='flex flex-1 justify-center items-center gap-4 w-full h-fll bg-white rounded-md border'>
+      <div className='flex flex-1 justify-center items-center gap-4 bg-white rounded-md border'>
         <Construction />
         <Construction />
         <Construction />

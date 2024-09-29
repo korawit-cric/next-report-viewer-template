@@ -1,5 +1,4 @@
-import { Home } from 'lucide-react';
-import React from 'react';
+import Home  from '@/assets/icons/home.svg';
 import {
   Breadcrumb,
   BreadcrumbList,
@@ -12,13 +11,13 @@ export const CustomBreadcrumb = () => {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <Home className="mr-2 h-4 w-4" />
+          <Home />
         </BreadcrumbItem>
         <BreadcrumbSeparator>
-          <p> / </p>
+          <p className='text-watermark'> / </p>
         </BreadcrumbSeparator>
         <BreadcrumbItem>
-          <p> Current path</p>
+          <p className='text-watermark'> Current path</p>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>

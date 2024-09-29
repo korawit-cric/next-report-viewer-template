@@ -71,6 +71,9 @@ const config: Config = {
         },
         watermark: {
           DEFAULT: "var(--watermark-color)",
+        },
+        "sub-text": {
+          DEFAULT: "var(--sub-text-color)",
         }
       },
       borderRadius: {

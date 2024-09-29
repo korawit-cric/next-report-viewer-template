@@ -8,18 +8,18 @@ type IconProps = {
 export const DataMappingIcon = ({ width, height, stroke }: IconProps) => {
   return (
     <svg
-      fill="none"
+      fill='none'
       height={height}
-      viewBox="0 0 24 24"
+      viewBox='0 0 24 24'
       width={width}
-      xmlns="http://www.w3.org/2000/svg"
+      xmlns='http://www.w3.org/2000/svg'
     >
       <path
-        d="M6.75 9.5V14.5M10.75 12.25H15.25C16.3546 12.25 17.25 11.3546 17.25 10.25V9.5M9.25 7C9.25 8.24264 8.24264 9.25 7 9.25C5.75736 9.25 4.75 8.24264 4.75 7C4.75 5.75736 5.75736 4.75 7 4.75C8.24264 4.75 9.25 5.75736 9.25 7ZM19.25 7C19.25 8.24264 18.2426 9.25 17 9.25C15.7574 9.25 14.75 8.24264 14.75 7C14.75 5.75736 15.7574 4.75 17 4.75C18.2426 4.75 19.25 5.75736 19.25 7ZM9.25 17C9.25 18.2426 8.24264 19.25 7 19.25C5.75736 19.25 4.75 18.2426 4.75 17C4.75 15.7574 5.75736 14.75 7 14.75C8.24264 14.75 9.25 15.7574 9.25 17Z"
+        d='M6.75 9.5V14.5M10.75 12.25H15.25C16.3546 12.25 17.25 11.3546 17.25 10.25V9.5M9.25 7C9.25 8.24264 8.24264 9.25 7 9.25C5.75736 9.25 4.75 8.24264 4.75 7C4.75 5.75736 5.75736 4.75 7 4.75C8.24264 4.75 9.25 5.75736 9.25 7ZM19.25 7C19.25 8.24264 18.2426 9.25 17 9.25C15.7574 9.25 14.75 8.24264 14.75 7C14.75 5.75736 15.7574 4.75 17 4.75C18.2426 4.75 19.25 5.75736 19.25 7ZM9.25 17C9.25 18.2426 8.24264 19.25 7 19.25C5.75736 19.25 4.75 18.2426 4.75 17C4.75 15.7574 5.75736 14.75 7 14.75C8.24264 14.75 9.25 15.7574 9.25 17Z'
         stroke={stroke}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
+        strokeLinecap='round'
+        strokeLinejoin='round'
+        strokeWidth='1.5'
       />
     </svg>
   );
@@ -28,32 +28,32 @@ export const DataMappingIcon = ({ width, height, stroke }: IconProps) => {
 export const DataProcessorIcon = ({ width, height, stroke }: IconProps) => {
   return (
     <svg
-      fill="none"
+      fill='none'
       height={height}
-      viewBox="0 0 24 24"
+      viewBox='0 0 24 24'
       width={width}
-      xmlns="http://www.w3.org/2000/svg"
+      xmlns='http://www.w3.org/2000/svg'
     >
       <path
-        d="M19.25 7C19.25 8.10457 15.866 9.25 12 9.25C8.13401 9.25 4.75 8.10457 4.75 7C4.75 5.89543 8.13401 4.75 12 4.75C15.866 4.75 19.25 5.89543 19.25 7Z"
+        d='M19.25 7C19.25 8.10457 15.866 9.25 12 9.25C8.13401 9.25 4.75 8.10457 4.75 7C4.75 5.89543 8.13401 4.75 12 4.75C15.866 4.75 19.25 5.89543 19.25 7Z'
         stroke={stroke}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
+        strokeLinecap='round'
+        strokeLinejoin='round'
+        strokeWidth='1.5'
       />
       <path
-        d="M19.25 12C19.25 13.1046 15.866 14.25 12 14.25C8.13401 14.25 4.75 13.1046 4.75 12"
+        d='M19.25 12C19.25 13.1046 15.866 14.25 12 14.25C8.13401 14.25 4.75 13.1046 4.75 12'
         stroke={stroke}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
+        strokeLinecap='round'
+        strokeLinejoin='round'
+        strokeWidth='1.5'
       />
       <path
-        d="M19.25 7V17C19.25 18.1046 15.866 19.25 12 19.25C8.13401 19.25 4.75 18.1046 4.75 17V7"
+        d='M19.25 7V17C19.25 18.1046 15.866 19.25 12 19.25C8.13401 19.25 4.75 18.1046 4.75 17V7'
         stroke={stroke}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
+        strokeLinecap='round'
+        strokeLinejoin='round'
+        strokeWidth='1.5'
       />
     </svg>
   );
@@ -62,39 +62,39 @@ export const DataProcessorIcon = ({ width, height, stroke }: IconProps) => {
 export const EmployeeAwarenessIcon = ({ width, height, stroke }: IconProps) => {
   return (
     <svg
-      fill="none"
+      fill='none'
       height={height}
-      viewBox="0 0 24 24"
+      viewBox='0 0 24 24'
       width={width}
-      xmlns="http://www.w3.org/2000/svg"
+      xmlns='http://www.w3.org/2000/svg'
     >
       <path
-        d="M11.25 7C11.25 8.24264 10.2426 9.25 9 9.25C7.75736 9.25 6.75 8.24264 6.75 7C6.75 5.75736 7.75736 4.75 9 4.75C10.2426 4.75 11.25 5.75736 11.25 7Z"
+        d='M11.25 7C11.25 8.24264 10.2426 9.25 9 9.25C7.75736 9.25 6.75 8.24264 6.75 7C6.75 5.75736 7.75736 4.75 9 4.75C10.2426 4.75 11.25 5.75736 11.25 7Z'
         stroke={stroke}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
+        strokeLinecap='round'
+        strokeLinejoin='round'
+        strokeWidth='1.5'
       />
       <path
-        d="M14.75 9.25C15.9926 9.25 17.25 8.24264 17.25 7C17.25 5.75736 15.9926 4.75 14.75 4.75"
+        d='M14.75 9.25C15.9926 9.25 17.25 8.24264 17.25 7C17.25 5.75736 15.9926 4.75 14.75 4.75'
         stroke={stroke}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
+        strokeLinecap='round'
+        strokeLinejoin='round'
+        strokeWidth='1.5'
       />
       <path
-        d="M9 9.75C5.6 9.75 4.75 11.5 4.75 14.25H6.75V17.25C6.75 18.3546 7.64543 19.25 8.75 19.25H9.25C10.3546 19.25 11.25 18.3546 11.25 17.25V14.25H13.25C13.25 11.5 12.4 9.75 9 9.75Z"
+        d='M9 9.75C5.6 9.75 4.75 11.5 4.75 14.25H6.75V17.25C6.75 18.3546 7.64543 19.25 8.75 19.25H9.25C10.3546 19.25 11.25 18.3546 11.25 17.25V14.25H13.25C13.25 11.5 12.4 9.75 9 9.75Z'
         stroke={stroke}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
+        strokeLinecap='round'
+        strokeLinejoin='round'
+        strokeWidth='1.5'
       />
       <path
-        d="M14.75 9.25C18.15 9.25 19.25 11.5 19.25 14.25H17.25V17.25C17.25 18.3546 16.3546 19.25 15.25 19.25H14.75"
+        d='M14.75 9.25C18.15 9.25 19.25 11.5 19.25 14.25H17.25V17.25C17.25 18.3546 16.3546 19.25 15.25 19.25H14.75'
         stroke={stroke}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
+        strokeLinecap='round'
+        strokeLinejoin='round'
+        strokeWidth='1.5'
       />
     </svg>
   );
@@ -143,8 +143,11 @@ export const GovernanceDocumentIcon = ({
   );
 };
 
-
-export const SubjectAccessRequestIcon = ({ width, height, stroke }: IconProps) => {
+export const SubjectAccessRequestIcon = ({
+  width,
+  height,
+  stroke,
+}: IconProps) => {
   return (
     <svg
       fill='none'
@@ -200,6 +203,27 @@ export const DataBreachRegisterIcon = ({
         strokeLinecap='round'
         strokeLinejoin='round'
         strokeOpacity='0.85'
+        strokeWidth='1.5'
+      />
+    </svg>
+  );
+};
+
+export const CollectionSourcesIcon = ({ width, height, stroke }: IconProps) => {
+  return (
+    <svg
+      fill='none'
+      height={height}
+      viewBox='0 0 24 24'
+      width={width}
+      xmlns='http://www.w3.org/2000/svg'
+    >
+      <path
+        d='M4.75 10.75H19.25M6.75 7.75H17.25M8.75 4.75H15.25M4.75 13.75V17.25C4.75 17.7804 4.96071 18.2891 5.33579 18.6642C5.71086 19.0393 6.21957 19.25 6.75 19.25H17.25C17.7804 19.25 18.2891 19.0393 18.6642 18.6642C19.0393 18.2891 19.25 17.7804 19.25 17.25V13.75H14.75V15.25H9.25V13.75H4.75Z'
+        stroke={stroke}
+        strokeLinecap='round'
+        strokeLinejoin='round'
+        strokeOpacity='0.45'
         strokeWidth='1.5'
       />
     </svg>

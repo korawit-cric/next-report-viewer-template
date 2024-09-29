@@ -9,7 +9,7 @@ import {
   SubjectAccessRequestIcon,
   DataProcessorIcon,
   DataBreachRegisterIcon,
-} from '@/components/icons/sidebar-icons';
+} from '@/components/icon/sidebar-icons';
 import { ROUTES } from '@/routes';
 
 export const SideBar = (): JSX.Element => {
@@ -48,7 +48,7 @@ export const SideBar = (): JSX.Element => {
       {links.map((link, index) => (
         <div
           key={index}
-          className={cn('flex items-center gap-2 p-2 font-medium hover:bg-muted hover:rounded-md text-nowrap', {
+          className={cn('flex items-center gap-2 py-2 font-medium hover:underline cursor-pointer text-nowrap', {
             'font-semibold text-primary': pathname === link.path,
           })}
           onClick={() => handleMenuClick(link.path)} // Set the active link on click
