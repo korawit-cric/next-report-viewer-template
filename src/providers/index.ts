@@ -1,2 +1,2 @@
-export * from './ClientProvider';
-export * from './ServerProvider';
+export * from './client-provider';
+export * from './server-provider';

@@ -47,7 +47,7 @@ export const RegistrationPage = () => {
             // setError("Invalid credentials. Please try again.");
           } else {
             // If successful, redirect to the desired page
-            router.push(ROUTES.DASHBOARD);
+            router.push(ROUTES.DATA_MAPPING);
           }
         },
         onError: () => {

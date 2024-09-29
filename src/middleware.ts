@@ -5,7 +5,6 @@ import { NextResponse } from 'next/server';
 import { ROUTES } from '@/routes';
 import { defaultLocale, localePrefix, locales } from '@/libs/next-intl';
 import createIntlMiddleware from 'next-intl/middleware';
-import { getServerSession } from 'next-auth';
 
 
 const localeValidator = (locale: 'en' | 'th') => {
@@ -23,9 +22,17 @@ function middleware(intlMiddleware: NextMiddleware) {
 
     const isProtectRoute =
       req.nextUrl.pathname.startsWith(
-        `${validatedLocale}${ROUTES.DASHBOARD}`
-        // ||
-        // ... add protected routes
+        `${validatedLocale}${ROUTES.DATA_MAPPING}`
+        ||
+        `${validatedLocale}${ROUTES.DATA_BREACH_REGISTER}`
+        ||
+        `${validatedLocale}${ROUTES.EMPLOYEE_AWARENESS}`
+        ||
+        `${validatedLocale}${ROUTES.SUBJECT_ACCESS_REQUEST}`
+        ||
+        `${validatedLocale}${ROUTES.GOVERNANCE_DOCUMENT}`
+        ||
+        `${validatedLocale}${ROUTES.DATA_PROCESSOR}`
       )
 
     const isAuthRoute =
@@ -56,7 +63,7 @@ function middleware(intlMiddleware: NextMiddleware) {
       }
 
       const url = new URL(
-        `${validatedLocale}${ROUTES.DASHBOARD}`,
+        `${validatedLocale}${ROUTES.DATA_MAPPING}`,
         req.url,
       );
 

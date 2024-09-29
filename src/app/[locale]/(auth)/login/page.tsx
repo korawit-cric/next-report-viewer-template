@@ -42,19 +42,19 @@ const LoginPage = () => {
     } else {
       // eslint-disable-next-line no-console
       console.log('Guest login successful', result);
-      router.push(ROUTES.DASHBOARD);
+      router.push(ROUTES.DATA_MAPPING);
     }
   };
 
   const handleGoogleSignIn = async () => {
-    const result = await signIn('google', { callbackUrl: ROUTES.DASHBOARD });
+    const result = await signIn('google', { callbackUrl: ROUTES.DATA_MAPPING });
 
     if (result?.error) {
       // Handle error, show error message to the user
       // setError("Invalid credentials. Please try again.");
     } else {
       // If successful, redirect to the desired page
-      router.push(ROUTES.DASHBOARD);
+      router.push(ROUTES.DATA_MAPPING);
     }
   };
 
@@ -71,7 +71,7 @@ const LoginPage = () => {
       // setError("Invalid credentials. Please try again.");
     } else {
       // If successful, redirect to the desired page
-      router.push(ROUTES.DASHBOARD);
+      router.push(ROUTES.DATA_MAPPING);
     }
   };
 
