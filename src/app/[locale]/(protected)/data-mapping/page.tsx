@@ -66,7 +66,7 @@ const tabs = [
   },
 ];
 
-export const DataMappingPage = (): JSX.Element => {
+const DataMappingPage = (): JSX.Element => {
   const [activeTab, setActiveTab] = useState('data-mapping');
 
   // Function to render icon with dynamic stroke color
