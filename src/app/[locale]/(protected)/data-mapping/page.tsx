@@ -31,6 +31,7 @@ import {
   SheetTitle,
   SheetDescription,
 } from '@/components/shadcn/ui/sheet';
+import { useToast } from '@/hooks/utils/use-toast';
 
 const headerButtons = [
   {
@@ -115,7 +116,7 @@ const DataMappingPage = (): JSX.Element => {
               key={tab.value}
               className='relative flex gap-2 rounded-none border-b-2 border-b-transparent bg-transparent px-4 pb-3 pt-2 font-semibold text-sub-text shadow-none transition-none focus-visible:ring-0 data-[state=active]:border-b-primary data-[state=active]:text-foreground data-[state=active]:shadow-none '
               value={tab.value}
-              onClick={() => setActiveTab(tab.value)}
+              onClick={() => {setActiveTab(tab.value)}}
             >
               {renderIcon(tab.icon, tab.value === activeTab)}
               {tab.label}

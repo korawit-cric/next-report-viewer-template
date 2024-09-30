@@ -6,7 +6,7 @@
 @layer base {
   /* PRESET */
   :root {
-    --background-color: #ffffff; /* 0 0% 100% */
+    --background-color: #fff; /* 0 0% 100% */
     --foreground-color: #191d21; /* 240 10% 3.9% */
 
     --card-color: #ffffff; /* 0 0% 100% */

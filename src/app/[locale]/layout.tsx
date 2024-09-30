@@ -35,7 +35,9 @@ const InnerRootLayout = async ({
     <html className={`${inter.className} ${inter.variable}`} lang={locale}>
       <body>
         <ServerProvider locale={locale}>
-          <ClientProvider session={session}>{children}</ClientProvider>
+          <ClientProvider session={session}>
+            {children}
+          </ClientProvider>
         </ServerProvider>
       </body>
     </html>
