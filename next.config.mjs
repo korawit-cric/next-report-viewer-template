@@ -1,3 +1,4 @@
+// @ts-nocheck
 await import("./src/env.js");
 import createNextIntlPlugin from 'next-intl/plugin';
 
@@ -5,6 +6,7 @@ const withNextIntl = createNextIntlPlugin();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // @ts-ignore
   webpack(config) {
     // Grab the existing rule that handles SVG imports
     const fileLoaderRule = config.module.rules.find((rule) =>
