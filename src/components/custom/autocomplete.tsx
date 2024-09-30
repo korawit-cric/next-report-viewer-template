@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import {
     CommandGroup,
     CommandItem,
@@ -36,12 +37,14 @@ import {
     const inputRef = useRef<HTMLInputElement>(null)
   
     const [isOpen, setOpen] = useState(false)
-    const [selected, setSelected] = useState<Option>(value as Option)
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    const [selected, setSelected] = useState<Option>(value!)
     const [inputValue, setInputValue] = useState<string>(value?.label || "")
   
     const handleKeyDown = useCallback(
       (event: KeyboardEvent<HTMLDivElement>) => {
         const input = inputRef.current
+
         if (!input) {
           return
         }
@@ -56,6 +59,7 @@ import {
           const optionToSelect = options.find(
             (option) => option.label === input.value,
           )
+
           if (optionToSelect) {
             setSelected(optionToSelect)
             onValueChange?.(optionToSelect)
@@ -71,7 +75,7 @@ import {
   
     const handleBlur = useCallback(() => {
       setOpen(false)
-      setInputValue(selected?.label)
+      setInputValue(selected.label)
     }, [selected])
   
     const handleSelectOption = useCallback(
@@ -84,7 +88,7 @@ import {
         // This is a hack to prevent the input from being focused after the user selects an option
         // We can call this hack: "The next tick"
         setTimeout(() => {
-          inputRef?.current?.blur()
+          inputRef.current?.blur()
         }, 0)
       },
       [onValueChange],
@@ -95,13 +99,13 @@ import {
         <div>
           <CommandInput
             ref={inputRef}
+            className="text-base"
+            disabled={disabled}
+            placeholder={placeholder}
             value={inputValue}
-            onValueChange={isLoading ? undefined : setInputValue}
             onBlur={handleBlur}
             onFocus={() => setOpen(true)}
-            placeholder={placeholder}
-            disabled={disabled}
-            className="text-base"
+            onValueChange={isLoading ? undefined : setInputValue}
           />
         </div>
         <div className="relative mt-1">
@@ -122,20 +126,21 @@ import {
               {options.length > 0 && !isLoading ? (
                 <CommandGroup>
                   {options.map((option) => {
-                    const isSelected = selected?.value === option.value
+                    const isSelected = selected.value === option.value
+
                     return (
                       <CommandItem
                         key={option.value}
+                        className={cn(
+                          "flex w-full items-center gap-2",
+                          !isSelected ? "pl-8" : null,
+                        )}
                         value={option.label}
                         onMouseDown={(event) => {
                           event.preventDefault()
                           event.stopPropagation()
                         }}
                         onSelect={() => handleSelectOption(option)}
-                        className={cn(
-                          "flex w-full items-center gap-2",
-                          !isSelected ? "pl-8" : null,
-                        )}
                       >
                         {isSelected ? <Check className="w-4" /> : null}
                         {option.label}

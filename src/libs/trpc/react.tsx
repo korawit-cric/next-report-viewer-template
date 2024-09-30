@@ -1,3 +1,8 @@
+/* eslint-disable prefer-template */
+/* eslint-disable react/destructuring-assignment */
+/* eslint-disable @typescript-eslint/padding-line-between-statements */
+/* eslint-disable react/function-component-definition */
+/* eslint-disable @typescript-eslint/no-use-before-define */
 "use client";
 
 import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
@@ -16,6 +21,7 @@ const getQueryClient = () => {
     // Server: always make a new query client
     return createQueryClient();
   }
+
   // Browser: use singleton pattern to keep the same query client
   return (clientQueryClientSingleton ??= createQueryClient());
 };
