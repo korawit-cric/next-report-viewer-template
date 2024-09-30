@@ -19,7 +19,7 @@ import { ROUTES } from '@/routes';
 import { signIn } from 'next-auth/react';
 import { z } from 'zod';
 
-export const RegistrationPage = () => {
+const RegistrationPage = () => {
   const router = useRouter();
   const { registerAsync } = useRegistration();
 
