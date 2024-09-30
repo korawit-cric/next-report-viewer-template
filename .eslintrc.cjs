@@ -9,7 +9,6 @@ module.exports = {
     'prettier',
     'plugin:react/recommended',
     'plugin:@typescript-eslint/recommended',
-    'plugin:jest/recommended',
   ],
   rules: {
     ...baseRules,
