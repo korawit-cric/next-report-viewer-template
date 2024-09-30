@@ -19,9 +19,6 @@ import { ROUTES } from '@/routes';
 import { signIn } from 'next-auth/react';
 import { z } from 'zod';
 
-export const description =
-  "A sign up form with first name, last name, email and password inside a card. There's an option to sign up with GitHub and a link to login if you already have an account";
-
 export const RegistrationPage = () => {
   const router = useRouter();
   const { registerAsync } = useRegistration();

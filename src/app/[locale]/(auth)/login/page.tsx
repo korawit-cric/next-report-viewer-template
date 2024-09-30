@@ -20,9 +20,6 @@ import {
   useGetCredentialAvailability,
 } from '@/hooks/utils/service-availablity';
 
-export const description =
-  "A login form with email and password. There's an option to login with Google and a link to sign up if you don't have an account.";
-
 const LoginPage = () => {
   const router = useRouter();
 
