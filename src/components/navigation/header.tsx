@@ -13,11 +13,20 @@ import { Button } from '@/components/shadcn/ui/button';
 import LogoIcon from '@/assets/icons/logo.svg';
 import ArrowDown from '@/assets/icons/arrow-down.svg';
 import { signOut, useSession } from 'next-auth/react';
+import { useLoading } from '@/hooks/utils/use-loading';
 
 export const Header = (): JSX.Element => {
+  const { openErrorToast, openLoadingToast, closeLoadingToast } = useLoading ()
   const { data: session } = useSession();
   const handleSignOut = async () => {
-    await signOut();
+    try {
+      openLoadingToast();
+      await signOut();
+      closeLoadingToast();
+    } catch {
+      closeLoadingToast();
+      openErrorToast(`Error signing out!`)
+    }
   };
 
   return (

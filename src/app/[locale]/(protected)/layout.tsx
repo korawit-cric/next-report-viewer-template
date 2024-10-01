@@ -10,9 +10,9 @@ type AuthLayoutProps = {
 const ProtectedLayout = ({ children }: AuthLayoutProps): JSX.Element => {
   return (
     <div className='flex min-h-screen w-full flex-col'>
-      <div className='flex flex-col flex-1 bg-background'>
+      <div className='flex flex-col flex-1 bg-background overflow-auto'>
         <Header />
-        <main className='flex flex-1 bg-transparent'>
+        <main className='flex flex-col lg:flex-row flex-1 bg-transparent'>
           <SideBar />
           <div className='flex flex-col flex-1 gap-6 p-6'>{children}</div>
         </main>

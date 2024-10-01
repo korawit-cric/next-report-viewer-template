@@ -14,42 +14,19 @@ import {
   TabsTrigger,
   TabsContent,
 } from '@/components/shadcn/ui/tabs';
-import {
-  ArrowDownToLine,
-  ArrowUpFromLine,
-  ListFilter,
-  Plus,
-} from 'lucide-react';
 import { useState } from 'react';
 import { CollectionSourcesTab } from '@/components/content/data-mapping/collection-sources-tab';
 import { DataMappingTab } from '@/components/content/data-mapping/data-mapping-tab';
-import {
-  Sheet,
-  SheetTrigger,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetDescription,
-} from '@/components/shadcn/ui/sheet';
-import { useToast } from '@/hooks/utils/use-toast';
+import { DataMappingFilterDrawer } from '@/components/content/data-mapping/button-drawer/filter';
+import { DataMappingExportDrawer } from '@/components/content/data-mapping/button-drawer/export';
+import { DataMappingImportDrawer } from '@/components/content/data-mapping/button-drawer/import';
+import { DataMappingNewDataDrawer } from '@/components/content/data-mapping/button-drawer/new-data';
 
 const headerButtons = [
-  {
-    icon: <ListFilter className='w-4 h-4' />,
-    label: 'Filter',
-    variant: 'outline',
-  },
-  {
-    icon: <ArrowDownToLine className='w-4 h-4' />,
-    label: 'Export',
-    variant: 'outline',
-  },
-  {
-    icon: <ArrowUpFromLine className='w-4 h-4' />,
-    label: 'Import',
-    variant: 'outline',
-  },
-  { icon: <Plus className='w-4 h-4' />, label: 'New Data', variant: 'default' },
+  <DataMappingFilterDrawer key='filter' />,
+  <DataMappingExportDrawer key='export' />,
+  <DataMappingImportDrawer key='import' />,
+  <DataMappingNewDataDrawer key='new-data' />,
 ];
 
 const tabs = [
@@ -84,25 +61,8 @@ const DataMappingPage = (): JSX.Element => {
       <ContentHeader>
         <div className='flex gap-3'>
           {headerButtons.map((button) => (
-            <Sheet key={button.label}>
-              <SheetTrigger asChild>
-                <Button variant={button.variant as ButtonProps['variant']}>
-                  <div className='flex gap-1 justify-center items-center'>
-                    {button.icon}
-                    {button.label}
-                  </div>
-                </Button>
-              </SheetTrigger>
-              <SheetContent>
-                <SheetHeader>
-                  <SheetTitle>Are you absolutely sure?</SheetTitle>
-                  <SheetDescription>
-                    This action cannot be undone. This will permanently delete
-                    your account and remove your data from our servers.
-                  </SheetDescription>
-                </SheetHeader>
-              </SheetContent>
-            </Sheet>
+            // eslint-disable-next-line react/jsx-key
+            <>{button}</> // Add a key for each button
           ))}
         </div>
       </ContentHeader>
@@ -116,7 +76,9 @@ const DataMappingPage = (): JSX.Element => {
               key={tab.value}
               className='relative flex gap-2 rounded-none border-b-2 border-b-transparent bg-transparent px-4 pb-3 pt-2 font-semibold text-sub-text shadow-none transition-none focus-visible:ring-0 data-[state=active]:border-b-primary data-[state=active]:text-foreground data-[state=active]:shadow-none '
               value={tab.value}
-              onClick={() => {setActiveTab(tab.value)}}
+              onClick={() => {
+                setActiveTab(tab.value);
+              }}
             >
               {renderIcon(tab.icon, tab.value === activeTab)}
               {tab.label}
@@ -130,7 +92,7 @@ const DataMappingPage = (): JSX.Element => {
           <DataMappingTab />
         </TabsContent>
         <TabsContent
-          className='h-[calc(100%-2.5rem-0.5rem)]'
+          className='h-[calc(100%-0.25rem-0.5rem)]'
           value='collection-sources'
         >
           <CollectionSourcesTab />

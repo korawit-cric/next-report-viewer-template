@@ -29,7 +29,6 @@ export const Toaster = () => {
           </Toast>
         )
       })}
-      {/* TODO: Handle other toasts styles */}
       <ToastViewport className="w-fit bg-transparent" />
     </ToastProvider>
   )

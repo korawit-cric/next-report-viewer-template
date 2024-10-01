@@ -74,7 +74,7 @@ const config: Config = {
         },
         "sub-text": {
           DEFAULT: "var(--sub-text-color)",
-        }
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

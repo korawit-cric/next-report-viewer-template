@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+*{
+  box-sizing: border-box;
+}
 
 @layer base {
   /* PRESET */
@@ -73,6 +76,8 @@
     --primary-color: #258c3e; /* 146, 100%, 29% */
 
     --muted-color: #00000015; /* 0, 0%, 0%, 0.45 */
+
+    --border-color: #0000000F;
 
     --watermark-color: #00000040;
 

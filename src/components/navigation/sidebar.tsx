@@ -44,7 +44,7 @@ export const SideBar = (): JSX.Element => {
   );
 
   return (
-    <nav className='hidden w-full max-w-[248px] p-6 lg:flex flex-col gap-2 text-sm text-text'>
+    <nav className='w-full lg:max-w-[248px] max-h-[56px] lg:max-h-screen p-4 lg:p-6 flex flex-row lg:flex-col gap-2 text-sm text-text overflow-auto'>
       {links.map((link, index) => (
         <div
           key={index}

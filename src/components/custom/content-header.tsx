@@ -14,7 +14,7 @@ export const ContentHeader = ({ children }: ContentHeaderProps) => {
   return (
     <div className='flex flex-col gap-2'>
       <CustomBreadcrumb />
-      <div className='flex flex-1 justify-between'>
+      <div className='flex flex-1 flex-col gap-3 sm:flex-row justify-between'>
         <p className='text-2xl font-extrabold tracking-tight'>
           {getTitleFromPath(pathname)}
         </p>

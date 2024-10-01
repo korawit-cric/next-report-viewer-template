@@ -9,7 +9,7 @@ export const useLoading = () => {
   const openLoadingToast = () => {
     const { dismiss } = toast({
       description: (
-        <>
+        <div className='flex gap-4'>
           <svg
             aria-hidden='true'
             className='inline w-4 h-4 me-3 text-gray-200 animate-spin dark:text-gray-600'
@@ -28,7 +28,7 @@ export const useLoading = () => {
             />
           </svg>
           Loading...
-        </>
+        </div>
       ),
     });
     dismissFns.current.push(dismiss);
