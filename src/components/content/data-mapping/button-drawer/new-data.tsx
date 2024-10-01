@@ -12,21 +12,17 @@ import {
   SheetClose,
   SheetTitle,
 } from '@/components/shadcn/ui/sheet';
+import { departmentOptions, dataSubjectTypeOptions } from '@/constants/role';
 import { Plus } from 'lucide-react';
 import React from 'react';
 import { z } from 'zod';
 
 export const DataMappingNewDataDrawer = () => {
-  // Example options for the select
-  // const selectOptions = [
-  //   { value: 'option1', label: 'Option 1' },
-  //   { value: 'option2', label: 'Option 2' },
-  // ];
-
   const handleSubmit = () =>
     // data: Record<string, any>,
     // event?: React.BaseSyntheticEvent,
     {
+      // TODO: Implement submit logic
       // console.log('Form submitted with data:', data);
       // Add your submit logic here
     };
@@ -72,22 +68,35 @@ export const DataMappingNewDataDrawer = () => {
           <div className='py-4 px-6' data-testid='drawer-content'>
             <CustomInput label='Title' name='title' />
             <CustomTextarea label='Description' name='description' />
+
+            {/* Department Select */}
             <CustomSelect label='Department' name='department' placeholder='-'>
-              <CustomSelectItem value='wee'> wee</CustomSelectItem>
-              <div className='py-2 text-primary flex justify-center items-center text-sm fomt-normal border-t cursor-pointer hover:underline'>
+              {departmentOptions.map((option) => (
+                <CustomSelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </CustomSelectItem>
+              ))}
+              {/* FOR FURTHER ROLE CRUD IMPLEMENTATION */}
+              {/* <div className='py-2 text-primary flex justify-center items-center text-sm font-normal border-t cursor-pointer hover:underline'>
                 + Add Department
-              </div>
+              </div> */}
             </CustomSelect>
+
+            {/* Data Subject Type Select */}
             <CustomSelect
               label='Data Subject Type (Optional)'
               name='dataSubjectType'
               placeholder='-'
             >
-              <CustomSelectItem value='wee'> wee</CustomSelectItem>
-              <div className='py-2 text-primary flex justify-center items-center text-sm fomt-normal border-t cursor-pointer hover:underline'>
-                {' '}
-                + Add Department
-              </div>
+              {dataSubjectTypeOptions.map((option) => (
+                <CustomSelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </CustomSelectItem>
+              ))}
+              {/* FOR FURTHER ROLE CRUD IMPLEMENTATION */}
+              {/* <div className='py-2 text-primary flex justify-center items-center text-sm font-normal border-t cursor-pointer hover:underline'>
+                + Add Data Subject Type
+              </div> */}
             </CustomSelect>
           </div>
         </FormWrapper>

@@ -7,10 +7,11 @@ import React, {
 } from 'react';
 import { Button } from '@/components/shadcn/ui/button';
 import { cn } from '@/libs/shadcn/utils';
-import { Eye, Pencil, Trash } from 'lucide-react';
+import { ChevronsUpDown, Eye, Pencil, Trash } from 'lucide-react';
 import type { ColumnDef, ColumnFiltersState } from '@tanstack/react-table';
 import { DataTable } from '@/components/custom/data-table';
 import { DataMappingEditDrawer } from '@/components/content/data-mapping/button-drawer/edit';
+import { mockData } from '@/constants/mockData';
 
 type ViewMode = 'edit' | 'visualize';
 
@@ -22,111 +23,12 @@ interface MockData {
   dataSubjectType: string;
 }
 
-// Mock data array
-const mockData = [
-  {
-    id: 1,
-    title: 'Employee Data',
-    description:
-      'Contains information related to employees, such as personal details, job roles, and performance.',
-    department: 'Human Resources',
-    dataSubjectType: 'Employee',
-  },
-  {
-    id: 2,
-    title: 'Customer Data',
-    description:
-      'Includes customer personal information, purchase history, and feedback.',
-    department: 'Sales',
-    dataSubjectType: 'Customer',
-  },
-  {
-    id: 3,
-    title: 'Vendor Contracts',
-    description:
-      'Details the contractual agreements with external vendors, including pricing and terms of service.',
-    department: 'Procurement',
-    dataSubjectType: 'Vendor',
-  },
-  {
-    id: 4,
-    title: 'Financial Records',
-    description:
-      'Contains financial statements, tax information, and audit reports.',
-    department: 'Finance',
-    dataSubjectType: 'Financial',
-  },
-  {
-    id: 5,
-    title: 'Marketing Campaigns',
-    description:
-      'Information on various marketing initiatives, customer targeting, and campaign outcomes.',
-    department: 'Marketing',
-    dataSubjectType: 'Customer',
-  },
-  {
-    id: 6,
-    title: 'Product Development Plans',
-    description:
-      'Confidential plans for upcoming product features, timelines, and development strategies.',
-    department: 'Research and Development',
-    dataSubjectType: 'Internal',
-  },
-  {
-    id: 7,
-    title: 'Product Development Plans',
-    description:
-      'Confidential plans for upcoming product features, timelines, and development strategies.',
-    department: 'Research and Development',
-    dataSubjectType: 'Internal',
-  },
-  {
-    id: 8,
-    title: 'Product Development Plans',
-    description:
-      'Confidential plans for upcoming product features, timelines, and development strategies.',
-    department: 'Research and Development',
-    dataSubjectType: 'Internal',
-  },
-  {
-    id: 9,
-    title: 'Product Development Plans',
-    description:
-      'Confidential plans for upcoming product features, timelines, and development strategies.',
-    department: 'Research and Development',
-    dataSubjectType: 'Internal',
-  },
-  {
-    id: 10,
-    title: 'Product Development Plans',
-    description:
-      'Confidential plans for upcoming product features, timelines, and development strategies.',
-    department: 'Research and Development',
-    dataSubjectType: 'Internal',
-  },
-  {
-    id: 11,
-    title: 'Product Development Plans',
-    description:
-      'Confidential plans for upcoming product features, timelines, and development strategies.',
-    department: 'Research and Development',
-    dataSubjectType: 'Internal',
-  },
-  {
-    id: 12,
-    title: 'Product Development Plans',
-    description:
-      'Confidential plans for upcoming product features, timelines, and development strategies.',
-    department: 'Research and Development',
-    dataSubjectType: 'Internal',
-  },
-];
-
 export const DataMappingTab = forwardRef((_, ref) => {
   const [viewMode, setViewMode] = useState<ViewMode>('edit');
   const dataTableRef = useRef<{
     setActionVisibility: (columnId: string, visibility: boolean) => void;
     setMultipleCheckBoxFilters: (columnFilters: ColumnFiltersState) => void;
+    setSorting: (id: string) => void;
   }>(null);
 
   // Expose methods via ref
@@ -136,6 +38,9 @@ export const DataMappingTab = forwardRef((_, ref) => {
     },
     setMultipleCheckBoxFilters: (columnFilters: ColumnFiltersState) => {
       dataTableRef.current?.setMultipleCheckBoxFilters(columnFilters);
+    },
+    setSorting: (id: string) => {
+      dataTableRef.current?.setSorting(id);
     },
   }));
 
@@ -168,29 +73,75 @@ export const DataMappingTab = forwardRef((_, ref) => {
     };
 
   const handleDeleteRow = (id: number) => {
+    // TODO: Implement delete logic
+    // eslint-disable-next-line no-console
     console.log('Delete row:', id);
   };
 
   const columns: ColumnDef<MockData>[] = [
     {
       accessorKey: 'title',
-      header: 'Title',
       filterFn: multipleFieldFilter,
+      header: () => {
+        return (
+          <Button
+            className="w-full flex justify-between items-center p-0"
+            variant="ghost"
+            onClick={() => dataTableRef.current?.setSorting('title')}
+          >
+            Title
+            <ChevronsUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        )
+      },
     },
     {
       accessorKey: 'description',
-      header: 'Description',
       filterFn: multipleFieldFilter,
+      header: () => {
+        return (
+          <Button
+            className="w-full flex justify-between items-center p-0"
+            variant="ghost"
+            onClick={() => dataTableRef.current?.setSorting('description')}
+          >
+            Description
+            <ChevronsUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        )
+      },
     },
     {
       accessorKey: 'department',
-      header: 'Department',
-      filterFn: arrayInStringFilter
+      filterFn: arrayInStringFilter,
+      header: () => {
+        return (
+          <Button
+            className="w-full flex justify-between items-center p-0"
+            variant="ghost"
+            onClick={() => dataTableRef.current?.setSorting('department')}
+          >
+           Department
+            <ChevronsUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        )
+      },
     },
     {
       accessorKey: 'dataSubjectType',
-      header: 'Data Subject Type',
-      filterFn: arrayInStringFilter
+      filterFn: arrayInStringFilter,
+      header: () => {
+        return (
+          <Button
+            className="w-full flex justify-between items-center p-0"
+            variant="ghost"
+            onClick={() => dataTableRef.current?.setSorting('dataSubjectType')}
+          >
+            Data Subject Type
+            <ChevronsUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        )
+      },
     },
     {
       id: 'actions',

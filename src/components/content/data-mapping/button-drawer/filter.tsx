@@ -10,23 +10,11 @@ import {
   SheetClose,
   SheetTitle,
 } from '@/components/shadcn/ui/sheet';
+import { dataSubjectTypeOptions, departmentOptions } from '@/constants/role';
 import type { ColumnFiltersState } from '@tanstack/react-table';
 import { ListFilter } from 'lucide-react';
 import React from 'react';
 import { z } from 'zod';
-
-const departmentOptions = [
-  { value: 'Human Resources', label: 'Human Resources' },
-  { value: 'IT/IS', label: 'IT/IS' },
-  { value: 'Admission', label: 'Admission' },
-  { value: 'Marketing', label: 'Marketing' },
-];
-
-const dataSubjectTypeOptions = [
-  { value: 'Employees', label: 'Employees' },
-  { value: 'Faculty Staff', label: 'Faculty Staff' },
-  { value: 'Students', label: 'Students' },
-];
 
 export const DataMappingFilterDrawer = ({
   onMultipleCheckBoxFilters,
@@ -44,7 +32,6 @@ export const DataMappingFilterDrawer = ({
 
   // Handle form submission
   const onSubmit = (data: FilterFormType) => {
-    console.log(data);
     const arrangedFilterData = [
       { id: 'title', value: data.search },
       { id: 'description', value: data.search },

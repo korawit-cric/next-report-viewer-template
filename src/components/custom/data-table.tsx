@@ -4,6 +4,7 @@ import React, { forwardRef, useImperativeHandle, useState } from 'react';
 import type {
   ColumnDef,
   ColumnFiltersState,
+  SortingState,
   VisibilityState,
 } from '@tanstack/react-table';
 import {
@@ -11,6 +12,7 @@ import {
   getCoreRowModel,
   useReactTable,
   getFilteredRowModel,
+  getSortedRowModel,
 } from '@tanstack/react-table';
 
 import {
@@ -44,8 +46,9 @@ export const DataTable = forwardRef(
       {},
     );
     const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+    const [sorting, setSorting] = React.useState<SortingState>([])
 
-    //! IMPORTANT: getFilteredRowModel: getFilteredRowModel(), and map from it for filtered data
+    // ! IMPORTANT: getFilteredRowModel: getFilteredRowModel(), and map from it for filtered data
     const table = useReactTable({
       data,
       columns,
@@ -53,7 +56,10 @@ export const DataTable = forwardRef(
       onColumnVisibilityChange: setColumnVisibility,
       onColumnFiltersChange: setColumnFilters,
       getFilteredRowModel: getFilteredRowModel(),
+      onSortingChange: setSorting,
+      getSortedRowModel: getSortedRowModel(),
       state: {
+        sorting,
         columnVisibility,
         columnFilters,
       },
@@ -65,12 +71,14 @@ export const DataTable = forwardRef(
         .getAllColumns()
         .find((_column) => _column.id === coulumId);
       column?.toggleVisibility(visibility);
-      console.log(column);
+    };
+
+    const handleSort = (id: string) => {
+     const column = table.getColumn(id)
+     column?.toggleSorting(column.getIsSorted() === "asc")
     };
 
     const handleMultipleCheckBoxFilter = (filters: DependentFilterValue[]) => {
-      console.log('filters', filters);
-
       filters.forEach(({ id, value }) => {
         const column = table.getColumn(id); // Use getColumn for a specific column
         // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
@@ -82,6 +90,7 @@ export const DataTable = forwardRef(
     useImperativeHandle(ref, () => ({
       setActionVisibility: handleActionVisibility,
       setMultipleCheckBoxFilters: handleMultipleCheckBoxFilter,
+      setSorting: handleSort
     }));
 
     return (
@@ -104,8 +113,8 @@ export const DataTable = forwardRef(
             ))}
           </TableHeader>
           <TableBody>
-            {table.getFilteredRowModel().rows.length ? (
-              table.getFilteredRowModel().rows.map((row) => (
+            {table.getRowModel().rows.length ? (
+              table.getRowModel().rows.map((row) => (
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && 'selected'}
