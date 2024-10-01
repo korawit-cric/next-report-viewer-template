@@ -59,7 +59,7 @@ const TableRow = React.forwardRef<
   <tr
     ref={ref}
     className={cn(
-      "min-w-[140px] md:min-w-[200px] border-b transition-colors text-text hover:bg-muted/50 data-[state=selected]:bg-muted",
+      "min-w-[140px] border-b transition-colors text-text hover:bg-muted/50 data-[state=selected]:bg-muted",
       className
     )}
     {...props}
@@ -88,7 +88,7 @@ const TableCell = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <td
     ref={ref}
-    className={cn("min-w-[140px] md:min-w-[200px] h-16 p-3 align-middle [&:has([role=checkbox])]:pr-0", className)}
+    className={cn("min-w-[140px] h-16 p-3 align-middle [&:has([role=checkbox])]:pr-0", className)}
     {...props}
   />
 ))

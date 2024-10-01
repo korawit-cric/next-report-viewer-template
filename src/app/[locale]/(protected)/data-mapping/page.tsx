@@ -12,20 +12,16 @@ import {
   TabsTrigger,
   TabsContent,
 } from '@/components/shadcn/ui/tabs';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { CollectionSourcesTab } from '@/components/content/data-mapping/collection-sources-tab';
 import { DataMappingTab } from '@/components/content/data-mapping/data-mapping-tab';
 import { DataMappingFilterDrawer } from '@/components/content/data-mapping/button-drawer/filter';
 import { DataMappingExportDrawer } from '@/components/content/data-mapping/button-drawer/export';
 import { DataMappingImportDrawer } from '@/components/content/data-mapping/button-drawer/import';
 import { DataMappingNewDataDrawer } from '@/components/content/data-mapping/button-drawer/new-data';
+import type { ColumnFiltersState } from '@tanstack/react-table';
 
-const headerButtons = [
-  <DataMappingFilterDrawer key='filter' />,
-  <DataMappingExportDrawer key='export' />,
-  <DataMappingImportDrawer key='import' />,
-  <DataMappingNewDataDrawer key='new-data' />,
-];
+
 
 const tabs = [
   {
@@ -45,6 +41,22 @@ const tabs = [
 const DataMappingPage = (): JSX.Element => {
   const [activeTab, setActiveTab] = useState('data-mapping');
 
+  const dataTableRef = useRef<{
+    setActionVisibility: (columnId: string, visibility: boolean) => void;
+    setMultipleCheckBoxFilters: (columnFilters: ColumnFiltersState) => void;
+  }>(null);
+
+  const handleMultipleCheckBoxFilters = (columnFilters: ColumnFiltersState) => {
+    dataTableRef.current?.setMultipleCheckBoxFilters(columnFilters);
+  };
+
+  const headerButtons = [
+    <DataMappingFilterDrawer key='filter' onMultipleCheckBoxFilters={handleMultipleCheckBoxFilters} />,
+    <DataMappingExportDrawer key='export' />,
+    <DataMappingImportDrawer key='import' />,
+    <DataMappingNewDataDrawer key='new-data' />,
+  ];
+
   // Function to render icon with dynamic stroke color
   const renderIcon = (IconComponent: any, isActive: boolean) => (
     <IconComponent
@@ -60,7 +72,7 @@ const DataMappingPage = (): JSX.Element => {
         <div className='flex gap-3'>
           {headerButtons.map((button) => (
             // eslint-disable-next-line react/jsx-key
-            <>{button}</> // Add a key for each button
+            <div key={button.key}>{button}</div> // Add a key for each button
           ))}
         </div>
       </ContentHeader>
@@ -87,7 +99,7 @@ const DataMappingPage = (): JSX.Element => {
           className='h-[calc(100%-2.5rem-0.5rem)]'
           value='data-mapping'
         >
-          <DataMappingTab />
+          <DataMappingTab ref={dataTableRef} />
         </TabsContent>
         <TabsContent
           className='h-[calc(100%-0.25rem-0.5rem)]'

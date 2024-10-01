@@ -48,7 +48,7 @@ export const SideBar = (): JSX.Element => {
       {links.map((link, index) => (
         <div
           key={index}
-          className={cn('flex items-center gap-2 py-2 font-medium hover:underline cursor-pointer text-nowrap', {
+          className={cn('flex items-center gap-2 py-2 font-medium hover:underline cursor-pointer text-nowrap flex-nowrap', {
             'font-semibold text-primary': pathname === link.path,
           })}
           onClick={() => handleMenuClick(link.path)} // Set the active link on click

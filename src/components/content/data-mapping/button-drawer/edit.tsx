@@ -8,6 +8,8 @@ import {
   Sheet,
   SheetTrigger,
   SheetContent,
+  SheetClose,
+  SheetTitle,
 } from '@/components/shadcn/ui/sheet';
 import { Pencil } from 'lucide-react';
 import React from 'react';
@@ -40,31 +42,41 @@ export const DataMappingEditDrawer = ({ id }: { id: number }) => {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <div className='p-3 cursor-pointer hover:border-watermark rounded-md'>
+        <div className='p-3 cursor-pointer hover:border-watermark rounded-md hover:underline'>
           <Pencil className='h-4 w-4' />
         </div>
       </SheetTrigger>
       <SheetContent>
         <FormWrapper schema={newDataSchema} onSubmit={() => handleEdit(id)}>
-          <div className='flex justify-between items-center h-16 border-b p-6 '>
-            <p className='text-md font-semibold'>Edit</p>
-            <div
-              className='flex rounded-md gap-3'
-              data-testid='drawer-header-button'
-            >
-              <Button variant={'ghost'}> Cancel </Button>
-              <Button className='max-w-16'> Save </Button>
+          <SheetTitle>
+            <div className='flex justify-between items-center h-16 border-b p-6 '>
+              <p className='text-md font-semibold'>Edit</p>
+              <div
+                className='flex rounded-md gap-3'
+                data-testid='drawer-header-button'
+              >
+                <SheetClose asChild>
+                  <Button type='button' variant={'ghost'}>
+                    {' '}
+                    Cancel{' '}
+                  </Button>
+                </SheetClose>
+                <Button className='max-w-16' type='submit'>
+                  {' '}
+                  Save{' '}
+                </Button>
+              </div>
             </div>
-          </div>
+          </SheetTitle>
           <div className='py-4 px-6' data-testid='drawer-content'>
             <CustomInput label='Title' name='title' />
             <CustomTextarea label='Description' name='description' />
             <CustomSelect label='Department' name='department' placeholder='-'>
               <CustomSelectItem value='wee'> wee</CustomSelectItem>
-              <CustomSelectItem value='weee'> wee</CustomSelectItem>
-              <CustomSelectItem value='weeee'> wee</CustomSelectItem>
-              <CustomSelectItem value='weeeee'> wee</CustomSelectItem>
-              <div> BBBBB</div>
+              <div className='py-2 text-primary flex justify-center items-center text-sm fomt-normal border-t cursor-pointer hover:underline'>
+                {' '}
+                + Add Department
+              </div>
             </CustomSelect>
             <CustomSelect
               label='Data Subject Type (Optional)'
@@ -72,7 +84,10 @@ export const DataMappingEditDrawer = ({ id }: { id: number }) => {
               placeholder='-'
             >
               <CustomSelectItem value='wee'> wee</CustomSelectItem>
-              <div> BBBBB</div>
+              <div className='py-2 text-primary flex justify-center items-center text-sm fomt-normal border-t cursor-pointer hover:underline'>
+                {' '}
+                + Add Department
+              </div>
             </CustomSelect>
           </div>
         </FormWrapper>

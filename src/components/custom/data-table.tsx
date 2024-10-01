@@ -1,15 +1,17 @@
-"use client";
+'use client';
 
-import React, { forwardRef, useImperativeHandle, useState } from "react";
+import React, { forwardRef, useImperativeHandle, useState } from 'react';
 import type {
   ColumnDef,
-  VisibilityState
-} from "@tanstack/react-table";
+  ColumnFiltersState,
+  VisibilityState,
+} from '@tanstack/react-table';
 import {
   flexRender,
   getCoreRowModel,
-  useReactTable
-} from "@tanstack/react-table";
+  useReactTable,
+  getFilteredRowModel,
+} from '@tanstack/react-table';
 
 import {
   Table,
@@ -18,84 +20,125 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/shadcn/ui/table";
+} from '@/components/shadcn/ui/table';
 
 interface DataTableProps<TData> {
-    columns: ColumnDef<TData>[];
-    data: TData[];
-  }
+  columns: ColumnDef<TData>[];
+  data: TData[];
+}
+
+export type DependentFilterValue = {
+  id: string;
+  value: string[];
+};
 
 // Wrap DataTable with forwardRef
-export const DataTable = forwardRef((
-  { columns, data }: DataTableProps<any>,
-  ref: React.Ref<{ setActionVisibility: (visibility:boolean) => void }>
-) => {
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
+export const DataTable = forwardRef(
+  (
+    { columns, data }: DataTableProps<any>,
+    ref: React.Ref<{
+      setActionVisibility: (coulumId: string, visibility: boolean) => void;
+    }>,
+  ) => {
+    const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(
+      {},
+    );
+    const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
 
-  const table = useReactTable({
-    data,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-    onColumnVisibilityChange: setColumnVisibility,
-    state: {
-      columnVisibility,
-    },
-  });
+    //! IMPORTANT: getFilteredRowModel: getFilteredRowModel(), and map from it for filtered data
+    const table = useReactTable({
+      data,
+      columns,
+      getCoreRowModel: getCoreRowModel(),
+      onColumnVisibilityChange: setColumnVisibility,
+      onColumnFiltersChange: setColumnFilters,
+      getFilteredRowModel: getFilteredRowModel(),
+      state: {
+        columnVisibility,
+        columnFilters,
+      },
+    });
 
-  // Directly set the visibility based on the passed parameter
-  const setActionVisibility = (visibility: boolean) => {
-    const column = table.getAllColumns().find((_column) => _column.id === "actions");
-    column?.toggleVisibility(visibility);
-  };
+    // Directly set the visibility based on the passed parameter
+    const handleActionVisibility = (coulumId: string, visibility: boolean) => {
+      const column = table
+        .getAllColumns()
+        .find((_column) => _column.id === coulumId);
+      column?.toggleVisibility(visibility);
+      console.log(column);
+    };
 
-  // Expose setActionVisibility via ref
-  useImperativeHandle(ref, () => ({
-    setActionVisibility,
-  }));
+    const handleMultipleCheckBoxFilter = (filters: DependentFilterValue[]) => {
+      console.log('filters', filters);
 
-  return (
-    <div className="h-full flex flex-col justify-between">
-      <Table>
-        <TableHeader className="text-nowrap text-background">
-          {table.getHeaderGroups().map((headerGroup) => (
-            <TableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead key={header.id}>
-                  {header.isPlaceholder
-                    ? null
-                    : flexRender(header.column.columnDef.header, header.getContext())}
-                </TableHead>
-              ))}
-            </TableRow>
-          ))}
-        </TableHeader>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                data-state={row.getIsSelected() && "selected"}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
+      filters.forEach(({ id, value }) => {
+        const column = table.getColumn(id); // Use getColumn for a specific column
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+        column?.setFilterValue(value?.length ? value : undefined); // Set the filter value if the column exists
+      });
+    };
+
+    // Expose setActionVisibility via ref
+    useImperativeHandle(ref, () => ({
+      setActionVisibility: handleActionVisibility,
+      setMultipleCheckBoxFilters: handleMultipleCheckBoxFilter,
+    }));
+
+    return (
+      <div className='h-full flex flex-col justify-between'>
+        <Table>
+          <TableHeader className='text-nowrap text-background'>
+            {table.getHeaderGroups().map((headerGroup) => (
+              <TableRow key={headerGroup.id}>
+                {headerGroup.headers.map((header) => (
+                  <TableHead key={header.id}>
+                    {header.isPlaceholder
+                      ? null
+                      : flexRender(
+                          header.column.columnDef.header,
+                          header.getContext(),
+                        )}
+                  </TableHead>
                 ))}
               </TableRow>
-            ))
-          ) : (
-            <TableRow>
-              <TableCell className="h-24 text-center" colSpan={columns.length}>
-                No results.
-              </TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
-      <div className='w-full flex justify-end items-end text-sub-text text-sm font-normal'>Showing {data.length ? '1': '0'}-{data.length} of {data.length} results</div>
-    </div>
-  );
-});
+            ))}
+          </TableHeader>
+          <TableBody>
+            {table.getFilteredRowModel().rows.length ? (
+              table.getFilteredRowModel().rows.map((row) => (
+                <TableRow
+                  key={row.id}
+                  data-state={row.getIsSelected() && 'selected'}
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell key={cell.id}>
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext(),
+                      )}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            ) : (
+              <TableRow>
+                <TableCell
+                  className='h-24 text-center'
+                  colSpan={columns.length}
+                >
+                  No results.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+        <div className='w-full flex justify-end items-end text-sub-text text-sm font-normal'>
+          Showing {data.length ? '1' : '0'}-{data.length} of {data.length}{' '}
+          results
+        </div>
+      </div>
+    );
+  },
+);
 
 DataTable.displayName = 'DataTable'; // Optional, but recommended for better debugging
-

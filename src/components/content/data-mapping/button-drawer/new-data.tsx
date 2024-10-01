@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-max-depth */
 import { CustomInput } from '@/components/form/custom-input';
 import { CustomSelect } from '@/components/form/custom-select';
 import { CustomTextarea } from '@/components/form/custom-textarea';
@@ -8,6 +9,8 @@ import {
   Sheet,
   SheetTrigger,
   SheetContent,
+  SheetClose,
+  SheetTitle,
 } from '@/components/shadcn/ui/sheet';
 import { Plus } from 'lucide-react';
 import React from 'react';
@@ -20,13 +23,13 @@ export const DataMappingNewDataDrawer = () => {
   //   { value: 'option2', label: 'Option 2' },
   // ];
 
-  const handleSubmit = (
+  const handleSubmit = () =>
     // data: Record<string, any>,
     // event?: React.BaseSyntheticEvent,
-  ) => {
-    // console.log('Form submitted with data:', data);
-    // Add your submit logic here
-  };
+    {
+      // console.log('Form submitted with data:', data);
+      // Add your submit logic here
+    };
 
   const newDataSchema = z.object({
     title: z.string().min(1, 'Title is required'),
@@ -47,25 +50,33 @@ export const DataMappingNewDataDrawer = () => {
       </SheetTrigger>
       <SheetContent>
         <FormWrapper schema={newDataSchema} onSubmit={handleSubmit}>
-          <div className='flex justify-between items-center h-16 border-b p-6 '>
-            <p className='text-md font-semibold'>New Data</p>
-            <div
-              className='flex rounded-md gap-3'
-              data-testid='drawer-header-button'
-            >
-              <Button variant={'ghost'}> Cancel </Button>
-              <Button className='max-w-16'> Save </Button>
+          <SheetTitle>
+            <div className='flex justify-between items-center h-16 border-b p-6 '>
+              <p className='text-md font-semibold'>New Data</p>
+              <div
+                className='flex rounded-md gap-3'
+                data-testid='drawer-header-button'
+              >
+                <SheetClose asChild>
+                  <Button type='button' variant={'ghost'}>
+                    Cancel
+                  </Button>
+                </SheetClose>
+                <Button className='max-w-16' type='submit'>
+                  Save
+                </Button>
+              </div>
             </div>
-          </div>
+          </SheetTitle>
+
           <div className='py-4 px-6' data-testid='drawer-content'>
             <CustomInput label='Title' name='title' />
             <CustomTextarea label='Description' name='description' />
             <CustomSelect label='Department' name='department' placeholder='-'>
               <CustomSelectItem value='wee'> wee</CustomSelectItem>
-              <CustomSelectItem value='weee'> wee</CustomSelectItem>
-              <CustomSelectItem value='weeee'> wee</CustomSelectItem>
-              <CustomSelectItem value='weeeee'> wee</CustomSelectItem>
-              <div> BBBBB</div>
+              <div className='py-2 text-primary flex justify-center items-center text-sm fomt-normal border-t cursor-pointer hover:underline'>
+                + Add Department
+              </div>
             </CustomSelect>
             <CustomSelect
               label='Data Subject Type (Optional)'
@@ -73,8 +84,10 @@ export const DataMappingNewDataDrawer = () => {
               placeholder='-'
             >
               <CustomSelectItem value='wee'> wee</CustomSelectItem>
-              <div> BBBBB</div>
-
+              <div className='py-2 text-primary flex justify-center items-center text-sm fomt-normal border-t cursor-pointer hover:underline'>
+                {' '}
+                + Add Department
+              </div>
             </CustomSelect>
           </div>
         </FormWrapper>
