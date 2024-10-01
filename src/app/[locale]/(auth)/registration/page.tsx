@@ -12,6 +12,7 @@ import {
   CardTitle,
 } from '@/components/shadcn/ui/card';
 import { useRegistration } from '@/hooks/auth/registration';
+import { useLoading } from '@/hooks/utils/use-loading';
 import { Link, useRouter } from '@/libs/next-intl';
 import { ROUTES } from '@/routes';
 import { signIn } from 'next-auth/react';
@@ -19,6 +20,8 @@ import { z } from 'zod';
 
 const RegistrationPage = () => {
   const router = useRouter();
+  const { openLoadingToast, closeLoadingToast, openErrorToast } = useLoading();
+
   const { registerAsync } = useRegistration();
 
   const handleRegistration = async (form: RegistrationFormType) => {
@@ -30,6 +33,7 @@ const RegistrationPage = () => {
       },
       {
         onSuccess: async () => {
+          openLoadingToast();
           const result = await signIn('credentials', {
             redirect: false, // We control the redirection manually
             email: form.email,
@@ -37,18 +41,14 @@ const RegistrationPage = () => {
           });
 
           if (result?.error) {
-            // TODO: Add toast
-            // Handle error, show error message to the user
-            // setError("Invalid credentials. Please try again.");
+            openErrorToast(`Registration error: ${result.error}`)
           } else {
-            // If successful, redirect to the desired page
+            closeLoadingToast()
             router.push(ROUTES.DATA_MAPPING);
           }
         },
-        onError: () => {
-          // TODO: Add toast
-          // Handle error, show error message to the user
-          // setError("Invalid credentials. Please try again.");
+        onError: (error) => {
+          openErrorToast(`Registration error: ${error.message}`)
         },
       },
     );

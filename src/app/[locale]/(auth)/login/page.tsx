@@ -19,14 +19,18 @@ import {
   useGetGoogleAvailability,
   useGetCredentialAvailability,
 } from '@/hooks/utils/service-availablity';
+import { useLoading } from '@/hooks/utils/use-loading';
 
 const LoginPage = () => {
   const router = useRouter();
+
+  const { openLoadingToast, closeLoadingToast, openErrorToast } = useLoading();
 
   const { data: isCredentialsAvailable } = useGetCredentialAvailability();
   const { data: isGoogleAvailable } = useGetGoogleAvailability();
 
   const handleGuestLogin = async () => {
+    openLoadingToast();
     const result = await signIn('credentials', {
       redirect: false,
       email: 'guest', // Use a designated username for guest login
@@ -34,28 +38,27 @@ const LoginPage = () => {
     });
 
     if (result?.error) {
-      // eslint-disable-next-line no-console
-      console.error('Guest login error: ', result.error);
+      openErrorToast(`Guest login error: ${result.error}`)
     } else {
-      // eslint-disable-next-line no-console
-      console.log('Guest login successful', result);
+      closeLoadingToast()
       router.push(ROUTES.DATA_MAPPING);
     }
   };
 
   const handleGoogleSignIn = async () => {
+    openLoadingToast();
     const result = await signIn('google', { callbackUrl: ROUTES.DATA_MAPPING });
 
     if (result?.error) {
-      // Handle error, show error message to the user
-      // setError("Invalid credentials. Please try again.");
+      openErrorToast(`Google login error: ${result.error}`)
     } else {
-      // If successful, redirect to the desired page
+      closeLoadingToast()
       router.push(ROUTES.DATA_MAPPING);
     }
   };
 
   const handleCredentialSignIn = async (form: LoginFormType) => {
+    openLoadingToast();
     const result = await signIn('credentials', {
       redirect: false, // We control the redirection manually
       email: form.email,
@@ -63,11 +66,9 @@ const LoginPage = () => {
     });
 
     if (result?.error) {
-      // TODO: Add toast
-      // Handle error, show error message to the user
-      // setError("Invalid credentials. Please try again.");
+      openErrorToast(`Login error: ${result.error}`)
     } else {
-      // If successful, redirect to the desired page
+      closeLoadingToast();
       router.push(ROUTES.DATA_MAPPING);
     }
   };
