@@ -11,12 +11,11 @@ import {
   import {
     Select,
     SelectContent,
-    SelectItem,
     SelectTrigger,
     SelectValue,
   } from '@/components/shadcn/ui/select';
   import type { SelectProps } from '@radix-ui/react-select';
-  
+
   type CustomInputProps = {
     name: string;
     placeholder?: string;
@@ -24,7 +23,7 @@ import {
     description?: string;
     children: React.ReactNode;
   } & SelectProps;
-  
+
   export const CustomSelect = ({
     name,
     placeholder,

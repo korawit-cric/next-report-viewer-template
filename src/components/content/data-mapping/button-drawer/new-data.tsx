@@ -15,16 +15,16 @@ import { z } from 'zod';
 
 export const DataMappingNewDataDrawer = () => {
   // Example options for the select
-  const selectOptions = [
-    { value: 'option1', label: 'Option 1' },
-    { value: 'option2', label: 'Option 2' },
-  ];
+  // const selectOptions = [
+  //   { value: 'option1', label: 'Option 1' },
+  //   { value: 'option2', label: 'Option 2' },
+  // ];
 
   const handleSubmit = (
-    data: Record<string, any>,
-    event?: React.BaseSyntheticEvent,
+    // data: Record<string, any>,
+    // event?: React.BaseSyntheticEvent,
   ) => {
-    console.log('Form submitted with data:', data);
+    // console.log('Form submitted with data:', data);
     // Add your submit logic here
   };
 
