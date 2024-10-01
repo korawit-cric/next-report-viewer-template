@@ -1,9 +1,11 @@
+/* eslint-disable max-lines */
 import { Button } from '@/components/shadcn/ui/button';
 import { cn } from '@/libs/shadcn/utils';
 import { Eye, Pencil, Trash } from 'lucide-react';
 import type { ColumnDef } from '@tanstack/react-table';
 import { useRef, useState } from 'react';
 import { DataTable } from '@/components/custom/data-table';
+import { DataMappingEditDrawer } from '@/components/content/data-mapping/button-drawer/edit';
 
 type ViewMode = 'edit' | 'visualize';
 
@@ -114,62 +116,72 @@ const mockData = [
   },
 ];
 
-export const columns: ColumnDef<MockData>[] = [
-  {
-    accessorKey: 'title',
-    header: 'Title',
-  },
-  {
-    accessorKey: 'description',
-    header: 'Description',
-  },
-  {
-    accessorKey: 'department',
-    header: 'Department',
-  },
-  {
-    accessorKey: 'dataSubjectType',
-    header: 'Data Subject Type',
-  },
-  {
-    id: 'actions',
-    cell: () => {
-      return (
-        <div className='flex items-center gap-2'>
-          <div className='p-3'>
-            <Pencil className='h-4 w-4' />
-          </div>
-          <div className='p-3'>
-            <Trash className='h-4 w-4 text-destructive' />
-          </div>
-        </div>
-      );
-    },
-  },
-];
-
 export const DataMappingTab = () => {
   const [viewMode, setViewMode] = useState<ViewMode>('edit');
-  const dataTableRef = useRef<{ setActionVisibility: (visibility: boolean) => void }>(null);
+  const dataTableRef = useRef<{
+    setActionVisibility: (visibility: boolean) => void;
+  }>(null);
 
   const handleToggleVisibility = (visibility: boolean) => {
     dataTableRef.current?.setActionVisibility(visibility);
   };
 
-const dataMappingButtons = [
-  {
-    label: 'Edit',
-    icon: <Pencil className='h-4' />,
-    mode: 'edit',
-    onClick: () =>  handleToggleVisibility(true)
-  },
-  {
-    label: 'Visualize',
-    icon: <Eye className='h-4' />,
-    mode: 'visualize',
-    onClick: () => handleToggleVisibility(false)
-  },
-];
+  const handleDeleteRow = (id: number) => {
+    // TODO: Implement delete row logic
+    // ...
+    // eslint-disable-next-line no-console
+    console.log('Delete row:', id);
+  };
+
+  const dataMappingButtons = [
+    {
+      label: 'Edit',
+      icon: <Pencil className='h-4' />,
+      mode: 'edit',
+      onClick: () => handleToggleVisibility(true),
+    },
+    {
+      label: 'Visualize',
+      icon: <Eye className='h-4' />,
+      mode: 'visualize',
+      onClick: () => handleToggleVisibility(false),
+    },
+  ];
+
+  const columns: ColumnDef<MockData>[] = [
+    {
+      accessorKey: 'title',
+      header: 'Title',
+    },
+    {
+      accessorKey: 'description',
+      header: 'Description',
+    },
+    {
+      accessorKey: 'department',
+      header: 'Department',
+    },
+    {
+      accessorKey: 'dataSubjectType',
+      header: 'Data Subject Type',
+    },
+    {
+      id: 'actions',
+      cell: ({ row }) => {
+        return (
+          <div className='flex items-center gap-2'>
+           <DataMappingEditDrawer id={row.original.id}/>
+            <div className='p-3 cursor-pointer hover:border-destructive rounded-md'>
+              <Trash
+                className='h-4 w-4 text-destructive'
+                onClick={() => handleDeleteRow(row.original.id)}
+              />
+            </div>
+          </div>
+        );
+      },
+    },
+  ];
 
   return (
     <div className=' h-full'>

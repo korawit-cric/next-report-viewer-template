@@ -92,7 +92,7 @@ export const DataTable = forwardRef((
           )}
         </TableBody>
       </Table>
-      <div className='w-full flex justify-end items-end text-sub-text text-sm font-normal'>Showing 1-{data.length} of {data.length} results</div>
+      <div className='w-full flex justify-end items-end text-sub-text text-sm font-normal'>Showing {data.length ? '1': '0'}-{data.length} of {data.length} results</div>
     </div>
   );
 });

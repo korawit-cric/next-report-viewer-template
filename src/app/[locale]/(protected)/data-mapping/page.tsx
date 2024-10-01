@@ -5,8 +5,6 @@ import {
   DataMappingIcon,
   GovernanceDocumentIcon,
 } from '@/components/icon/sidebar-icons';
-import type { ButtonProps } from '@/components/shadcn/ui/button';
-import { Button } from '@/components/shadcn/ui/button';
 import { ROUTES } from '@/routes';
 import {
   Tabs,
