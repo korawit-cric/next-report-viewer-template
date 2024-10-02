@@ -25,7 +25,7 @@ export const DataMappingExportDrawer = () => {
           <div className='flex justify-between items-center h-16 border-b p-6 '>
             <div className='flex gap-2 justify-center items-center'>
               <ArrowUpFromLine className='w-4 h-4' />
-              <p className='hidden sm:block'>Export</p>
+              <p>Export</p>
             </div>
             <div
               className='flex rounded-md gap-3'
