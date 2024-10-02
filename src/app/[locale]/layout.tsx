@@ -7,7 +7,7 @@ import { ClientProvider, ServerProvider } from '@/providers/';
 import { getServerSession } from 'next-auth';
 
 export const metadata = {
-  title: 'Data Report App',
+  title: 'D² Report App',
   description: 'Implemented by Korawit Ch. as a application assessment',
   icons: [{ rel: 'icon', url: '/favicon.ico' }],
 };

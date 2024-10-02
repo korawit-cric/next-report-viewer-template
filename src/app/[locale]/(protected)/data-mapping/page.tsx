@@ -21,8 +21,6 @@ import { DataMappingImportDrawer } from '@/components/content/data-mapping/butto
 import { DataMappingNewDataDrawer } from '@/components/content/data-mapping/button-drawer/new-data';
 import type { ColumnFiltersState } from '@tanstack/react-table';
 
-
-
 const tabs = [
   {
     label: 'Data Mapping',
