@@ -30,7 +30,7 @@ export const Header = (): JSX.Element => {
   };
 
   return (
-    <header className='flex h-16 items-center gap-4 border-b bg-white px-4 md:px-6'>
+    <header className='flex h-16 items-center gap-4 border-b bg-white px-4 md:px-6 sticky mdr:relative top-0 z-50'>
       <LogoIcon />
       <div className='flex w-full justify-between items-center'>
         <DropdownMenu>

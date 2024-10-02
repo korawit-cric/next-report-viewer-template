@@ -10,7 +10,7 @@ type ProtectedLayoutProps = {
 const ProtectedLayout = ({ children }: ProtectedLayoutProps): JSX.Element => {
   return (
     <div className='flex min-h-screen w-full flex-col'>
-      <div className='flex flex-col flex-1 bg-background overflow-auto'>
+      <div className='flex flex-col flex-1 bg-background'>
         <Header />
         <main className='flex flex-col lg:flex-row flex-1 bg-transparent'>
           <SideBar />

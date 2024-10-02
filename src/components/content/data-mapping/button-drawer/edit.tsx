@@ -75,11 +75,6 @@ export const DataMappingEditDrawer = ({
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger asChild>
-        <div className='p-3 cursor-pointer hover:border-watermark rounded-md hover:underline'>
-          <Pencil className='h-4 w-4' />
-        </div>
-      </SheetTrigger>
       <SheetContent>
         <FormWrapper<NewDataSchemaType & { id: number }, any>
           defaultValues={{

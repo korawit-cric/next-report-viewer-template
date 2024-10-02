@@ -61,7 +61,7 @@ export const DataMappingDeleteDialog = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent>
+      <DialogContent className='p-8 rounded-md'>
         <DialogHeader>
           <DialogTitle>Delete &apos;{currentReport?.title}&apos;?</DialogTitle>
           <DialogDescription>
