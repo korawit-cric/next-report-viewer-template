@@ -1,7 +1,5 @@
 /* eslint-disable react/jsx-max-depth */
-import { CustomCheckbox } from '@/components/form/custom-checkbox';
-import { CustomSearch } from '@/components/form/custom-search';
-import FormWrapper from '@/components/form/form-wrapper';
+import { FormCheckbox, FormSearch, FormWrapper } from '@/components/form/';
 import { Button } from '@/components/shadcn/ui/button';
 import {
   Sheet,
@@ -86,7 +84,7 @@ export const DataMappingFilterDrawer = ({
           </SheetTitle>
 
           <div className='w-full h-full'>
-            <CustomSearch
+            <FormSearch
               className='border-b rounded-none text-sm'
               name={'search'}
               placeholder='Search filter'
@@ -99,7 +97,7 @@ export const DataMappingFilterDrawer = ({
                 </p>
                 <div className='flex flex-col gap-3'>
                   {departmentOptions.map((option) => (
-                    <CustomCheckbox
+                    <FormCheckbox
                       key={option.value}
                       className='text-test text-md font-normal'
                       label={option.label}
@@ -117,7 +115,7 @@ export const DataMappingFilterDrawer = ({
                 </p>
                 <div className='flex flex-col gap-3'>
                   {dataSubjectTypeOptions.map((option) => (
-                    <CustomCheckbox
+                    <FormCheckbox
                       key={option.value}
                       className='text-test text-md font-normal'
                       label={option.label}

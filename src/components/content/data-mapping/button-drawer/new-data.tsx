@@ -1,30 +1,33 @@
 'use client';
 
+import { Plus } from 'lucide-react';
+import { useSession } from 'next-auth/react';
+
 /* eslint-disable react/jsx-max-depth */
-import { CustomInput } from '@/components/form/custom-input';
-import { CustomSelect } from '@/components/form/custom-select';
-import { CustomTextarea } from '@/components/form/custom-textarea';
-import FormWrapper from '@/components/form/form-wrapper';
+import {
+  FormButton,
+  FormInput,
+  FormSelect,
+  FormTextarea,
+  FormWrapper,
+} from '@/components/form/';
 import { Button } from '@/components/shadcn/ui/button';
 import { SelectItem as CustomSelectItem } from '@/components/shadcn/ui/select';
 import {
   Sheet,
-  SheetTrigger,
-  SheetContent,
   SheetClose,
+  SheetContent,
   SheetTitle,
+  SheetTrigger,
 } from '@/components/shadcn/ui/sheet';
-import { departmentOptions, dataSubjectTypeOptions } from '@/constants/role';
+import { dataSubjectTypeOptions, departmentOptions } from '@/constants/role';
 import { useDbReport } from '@/hooks/report/use-report';
 import { useLoading } from '@/hooks/utils/use-loading';
 import { api } from '@/libs/trpc/react';
-import type { NewDataSchemaType } from '@/schema/new-data-schema';
 import { newDataSchema } from '@/schema/new-data-schema';
 import { useLocalReportStore } from '@/store/local-report-store';
-import { Plus } from 'lucide-react';
-import { useSession } from 'next-auth/react';
-import React from 'react';
 
+import type { NewDataSchemaType } from '@/schema/new-data-schema';
 export const DataMappingNewDataDrawer = () => {
   const utils = api.useUtils();
   const { data: session } = useSession();
@@ -90,20 +93,20 @@ export const DataMappingNewDataDrawer = () => {
                   </Button>
                 </SheetClose>
                 <SheetClose asChild>
-                  <Button className='max-w-16' type='submit'>
+                  <FormButton className='max-w-16' type='submit'>
                     Save
-                  </Button>
+                  </FormButton>
                 </SheetClose>
               </div>
             </div>
           </SheetTitle>
 
           <div className='py-4 px-6' data-testid='drawer-content'>
-            <CustomInput label='Title' name='title' />
-            <CustomTextarea label='Description' name='description' />
+            <FormInput label='Title' name='title' />
+            <FormTextarea label='Description' name='description' />
 
             {/* Department Select */}
-            <CustomSelect label='Department' name='department' placeholder='-'>
+            <FormSelect label='Department' name='department' placeholder='-'>
               {departmentOptions.map((option) => (
                 <CustomSelectItem key={option.value} value={option.value}>
                   {option.label}
@@ -113,10 +116,10 @@ export const DataMappingNewDataDrawer = () => {
               {/* <div className='py-2 text-primary flex justify-center items-center text-sm font-normal border-t cursor-pointer hover:underline'>
                 + Add Department
               </div> */}
-            </CustomSelect>
+            </FormSelect>
 
             {/* Data Subject Type Select */}
-            <CustomSelect
+            <FormSelect
               label='Data Subject Type (Optional)'
               name='dataSubjectType'
               placeholder='-'
@@ -130,7 +133,7 @@ export const DataMappingNewDataDrawer = () => {
               {/* <div className='py-2 text-primary flex justify-center items-center text-sm font-normal border-t cursor-pointer hover:underline'>
                 + Add Data Subject Type
               </div> */}
-            </CustomSelect>
+            </FormSelect>
           </div>
         </FormWrapper>
       </SheetContent>

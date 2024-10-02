@@ -11,11 +11,12 @@ import {
 import { signIn } from 'next-auth/react';
 import { useRouter } from '@/libs/next-intl';
 import { ROUTES } from '@/routes';
-import FormWrapper from '@/components/form/form-wrapper';
-import { CustomInput } from '@/components/form/custom-input';
+import { FormWrapper } from '@/components/form/form-wrapper';
+import { FormInput } from '@/components/form/form-input';
 import { z } from 'zod';
 import { Separator } from '@/components/shadcn/ui/separator';
 import { useLoading } from '@/hooks/utils/use-loading';
+import LogoIcon from '@/assets/icons/logo.svg';
 // HEALTH CHECK
 // import {
 //   useGetGoogleAvailability,
@@ -30,8 +31,8 @@ const LoginPage = () => {
   // const { data: isCredentialsAvailable } = useGetCredentialAvailability();
   // const { data: isGoogleAvailable } = useGetGoogleAvailability();
 
-  const isCredentialsAvailable  = true
-  const  isGoogleAvailable = true
+  const isCredentialsAvailable = true;
+  const isGoogleAvailable = true;
 
   const handleGuestLogin = async () => {
     openLoadingToast();
@@ -42,9 +43,9 @@ const LoginPage = () => {
     });
 
     if (result?.error) {
-      openErrorToast(`Guest login error: ${result.error}`)
+      openErrorToast(`Guest login error: ${result.error}`);
     } else {
-      closeLoadingToast()
+      closeLoadingToast();
       router.push(ROUTES.DATA_MAPPING);
     }
   };
@@ -54,9 +55,9 @@ const LoginPage = () => {
     const result = await signIn('google', { callbackUrl: ROUTES.DATA_MAPPING });
 
     if (result?.error) {
-      openErrorToast(`Google login error: ${result.error}`)
+      openErrorToast(`Google login error: ${result.error}`);
     } else {
-      closeLoadingToast()
+      closeLoadingToast();
       router.push(ROUTES.DATA_MAPPING);
     }
   };
@@ -70,7 +71,7 @@ const LoginPage = () => {
     });
 
     if (result?.error) {
-      openErrorToast(`Login error: ${result.error}`)
+      openErrorToast(`Login error: ${result.error}`);
     } else {
       closeLoadingToast();
       router.push(ROUTES.DATA_MAPPING);
@@ -95,6 +96,11 @@ const LoginPage = () => {
   return (
     <Card className='mx-auto max-w-sm'>
       <CardHeader className='px-8 pb-4'>
+        <div className='flex items-center gap-2 py-4'>
+          <LogoIcon className='h-8 w-8' />
+          <p className='text-lg font-semibold bg-clip-text bg-gradient-to-br from-primary via-primary/70 to-black text-transparent'> D² Report</p>
+        </div>
+
         <CardTitle className='text-2xl'>Login</CardTitle>
         <CardDescription>Select your login method below</CardDescription>
       </CardHeader>
@@ -108,14 +114,14 @@ const LoginPage = () => {
           onSubmit={handleCredentialSignIn}
         >
           <div className='grid gap-2'>
-            <CustomInput
+            <FormInput
               disabled={!isCredentialsAvailable}
               label='Email'
               name='email'
               placeholder={'m@example.com'}
               type='email'
             />
-            <CustomInput
+            <FormInput
               disabled={!isCredentialsAvailable}
               label='Password'
               name='password'

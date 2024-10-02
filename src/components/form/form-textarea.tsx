@@ -6,24 +6,25 @@ import {
   FormDescription,
   FormMessage,
 } from '@/components/shadcn/ui/form';
-import { Input, type InputProps } from '@/components/shadcn/ui/input';
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
+import type { TextareaProps } from '@/components/shadcn/ui/textarea';
+import { Textarea } from '@/components/shadcn/ui/textarea';
 
-type CustomInputProps = {
+type FormInputProps = {
   name: string;
   placeholder?: string;
   label?: string;
   description?: string;
-} & InputProps;
+} & TextareaProps;
 
-export const CustomInput = ({
+export const FormTextarea = ({
   name,
   placeholder,
   label,
   description,
   ...rest
-}: CustomInputProps): JSX.Element => {
+}: FormInputProps): JSX.Element => {
   const {
     control,
     formState: { isSubmitting },
@@ -37,7 +38,7 @@ export const CustomInput = ({
         <FormItem>
           {label && <FormLabel>{label}</FormLabel>}
           <FormControl>
-            <Input
+            <Textarea
               placeholder={placeholder}
               {...rest}
               {...field}

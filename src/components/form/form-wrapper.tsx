@@ -27,7 +27,7 @@ type FormWrapperProps<
   reValidateMode?: 'onChange' | 'onBlur' | 'onSubmit';
 };
 
-const FormWrapper = forwardRef(
+export const FormWrapper = forwardRef(
   <DataSchema extends Record<string, any>, Schema extends z.Schema<any, any>>(
     {
       schema,
@@ -62,5 +62,3 @@ const FormWrapper = forwardRef(
 >(
   props: FormWrapperProps<DataSchema, Schema> & { ref?: Ref<any> },
 ) => ReactElement;
-
-export default FormWrapper;

@@ -13,20 +13,20 @@ import { useFormContext } from 'react-hook-form';
   import { Checkbox } from '@/components/shadcn/ui/checkbox'; // Assuming you have a Checkbox component
   import type { CheckboxProps, CheckedState } from '@radix-ui/react-checkbox';
   
-  type CustomCheckboxProps = {
+  type FormCheckboxProps = {
     name: string;
     value: string; // Add value prop to represent the checkbox value
     label?: string;
     description?: string;
   } & CheckboxProps;
 
-  export const CustomCheckbox = ({
+  export const FormCheckbox = ({
     name,
     value, // Accept value as a prop
     label,
     description,
     ...rest
-  }: CustomCheckboxProps): JSX.Element => {
+  }: FormCheckboxProps): JSX.Element => {
     const {
       control,
       formState: { isSubmitting },

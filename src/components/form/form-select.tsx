@@ -16,7 +16,7 @@ import {
   } from '@/components/shadcn/ui/select';
   import type { SelectProps } from '@radix-ui/react-select';
 
-  type CustomInputProps = {
+  type FormSelectProps = {
     name: string;
     placeholder?: string;
     label?: string;
@@ -24,14 +24,14 @@ import {
     children: React.ReactNode;
   } & SelectProps;
 
-  export const CustomSelect = ({
+  export const FormSelect = ({
     name,
     placeholder,
     label,
     description,
     children,
     ...rest
-  }: CustomInputProps): JSX.Element => {
+  }: FormSelectProps): JSX.Element => {
     const {
       control,
       formState: { isSubmitting },

@@ -6,25 +6,24 @@ import {
   FormDescription,
   FormMessage,
 } from '@/components/shadcn/ui/form';
-import { type InputProps } from '@/components/shadcn/ui/input';
+import { Input, type InputProps } from '@/components/shadcn/ui/input';
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
-import { Search } from '@/components/custom/search';
 
-type CustomInputProps = {
+type FormInputProps = {
   name: string;
   placeholder?: string;
   label?: string;
   description?: string;
 } & InputProps;
 
-export const CustomSearch = ({
+export const FormInput = ({
   name,
   placeholder,
   label,
   description,
   ...rest
-}: CustomInputProps): JSX.Element => {
+}: FormInputProps): JSX.Element => {
   const {
     control,
     formState: { isSubmitting },
@@ -38,7 +37,7 @@ export const CustomSearch = ({
         <FormItem>
           {label && <FormLabel>{label}</FormLabel>}
           <FormControl>
-            <Search
+            <Input
               placeholder={placeholder}
               {...rest}
               {...field}

@@ -9,7 +9,7 @@ import type { inferRouterOutputs } from "@trpc/server";
 export const reportRouter = createTRPCRouter({
   getReport: protectedProcedure.query(async ({ ctx }) => {
     const reports = await ctx.db.report.findMany({
-      orderBy: { createdAt: "desc" },
+      orderBy: { createdAt: "asc" },
       where: { createdBy: { id: ctx.session.user.id } },
     });
 
