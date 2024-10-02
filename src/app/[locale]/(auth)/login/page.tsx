@@ -15,19 +15,23 @@ import FormWrapper from '@/components/form/form-wrapper';
 import { CustomInput } from '@/components/form/custom-input';
 import { z } from 'zod';
 import { Separator } from '@/components/shadcn/ui/separator';
-import {
-  useGetGoogleAvailability,
-  useGetCredentialAvailability,
-} from '@/hooks/utils/service-availablity';
 import { useLoading } from '@/hooks/utils/use-loading';
+// HEALTH CHECK
+// import {
+//   useGetGoogleAvailability,
+//   useGetCredentialAvailability,
+// } from '@/hooks/utils/service-availablity';
 
 const LoginPage = () => {
   const router = useRouter();
 
   const { openLoadingToast, closeLoadingToast, openErrorToast } = useLoading();
 
-  const { data: isCredentialsAvailable } = useGetCredentialAvailability();
-  const { data: isGoogleAvailable } = useGetGoogleAvailability();
+  // const { data: isCredentialsAvailable } = useGetCredentialAvailability();
+  // const { data: isGoogleAvailable } = useGetGoogleAvailability();
+
+  const isCredentialsAvailable  = true
+  const  isGoogleAvailable = true
 
   const handleGuestLogin = async () => {
     openLoadingToast();
