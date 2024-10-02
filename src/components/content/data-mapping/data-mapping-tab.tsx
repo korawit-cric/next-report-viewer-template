@@ -14,12 +14,11 @@ import { DataMappingEditDrawer } from '@/components/content/data-mapping/button-
 import { useDbReport } from '@/hooks/report/use-report';
 import { useSession } from 'next-auth/react';
 import { useLocalReportStore } from '@/store/local-report-store';
-import { useLoading } from '@/hooks/utils/use-loading';
-import { api } from '@/libs/trpc/react';
+import { DataMappingDeleteDialog } from './dialog/delete';
 
 type ViewMode = 'edit' | 'visualize';
 
-interface MockData {
+export interface Report {
   id: number;
   title: string;
   description: string;
@@ -28,16 +27,17 @@ interface MockData {
 }
 
 export const DataMappingTab = forwardRef((_, ref) => {
-  const utils = api.useUtils();
   const { data: session } = useSession();
-  const { reports, removeReport: deleteLocalReport } = useLocalReportStore();
+  const { reports } = useLocalReportStore();
   const { data } = useDbReport().getReport();
-  const { deleteReport: deleteDbReport } = useDbReport().deleteReportMutation();
-  const { openLoadingToast, closeLoadingToast, openErrorToast } = useLoading()
+
+  const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+  const [openEditDrawer, setOpenEditDrawer] = useState(false);
+  const [currentReport, setCurrentReport] = useState<Report | null>(null);
 
   const dataGateway = () => {
-    if(session?.user.isGuest) {
-      return reports
+    if (session?.user.isGuest) {
+      return reports;
     }
 
     return data || [];
@@ -63,74 +63,57 @@ export const DataMappingTab = forwardRef((_, ref) => {
     },
   }));
 
-    const arrayInStringFilter = (rows: any, id: string, filterValue: string[]) => {
+  const arrayInStringFilter = (
+    rows: any,
+    id: string,
+    filterValue: string[],
+  ) => {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+    const cellValue = rows.getValue(id) as string; // Get the column's cell value
+
+    // Return true if any of the strings in filterValue exist in the cellValue (case-insensitive)
+    return filterValue.some(
+      (value) =>
+        typeof cellValue === 'string' &&
+        cellValue.toLowerCase().includes(value.toLowerCase()),
+    );
+  };
+
+  const multipleFieldFilter = (
+    rows: any,
+    id: string,
+    filterValue: string | undefined,
+  ) => {
+    const ids = ['title', 'description'];
+
+    return ids.some((_id) => {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-      const cellValue = rows.getValue(id) as string; // Get the column's cell value
+      const cellValue = rows.getValue(_id) as string | undefined; // Get the column's cell value
 
-      // Return true if any of the strings in filterValue exist in the cellValue (case-insensitive)
-      return filterValue.some(
-        (value) =>
-          typeof cellValue === 'string' &&
-          cellValue.toLowerCase().includes(value.toLowerCase()),
+      // Return true if filterValue exists in the cellValue (case-insensitive)
+      return (
+        typeof cellValue === 'string' &&
+        typeof filterValue === 'string' &&
+        cellValue.toLowerCase().includes(filterValue.toLowerCase())
       );
-    };
-
-    const multipleFieldFilter = (rows: any, id: string, filterValue: string | undefined) => {
-      const ids = ['title', 'description'];
-
-      return ids.some((_id) => {
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-        const cellValue = rows.getValue(_id) as string | undefined; // Get the column's cell value
-
-        // Return true if filterValue exists in the cellValue (case-insensitive)
-        return (
-          typeof cellValue === 'string' &&
-          typeof filterValue === 'string' &&
-          cellValue.toLowerCase().includes(filterValue.toLowerCase())
-        );
-      });
-    };
-
-  const handleDeleteRow = (id: number) => {
-    if (session?.user.isGuest) {
-      try {
-        openLoadingToast();
-
-       deleteLocalReport(id);
-      } catch (error) {
-        openErrorToast('Error deleting report!');
-      } finally {
-        closeLoadingToast();
-
-        return;
-      }
-    }
-
-    deleteReport: deleteDbReport({id}, {
-      onSuccess: () => {
-        utils.report.invalidate();
-      },
-      onError: () => {
-        openErrorToast(`Error deleting report!`);
-      },
     });
   };
 
-  const columns: ColumnDef<MockData>[] = [
+  const columns: ColumnDef<Report>[] = [
     {
       accessorKey: 'title',
       filterFn: multipleFieldFilter,
       header: () => {
         return (
           <Button
-            className="w-full flex justify-between items-center p-0"
-            variant="ghost"
+            className='w-full flex justify-between items-center p-0'
+            variant='ghost'
             onClick={() => dataTableRef.current?.setSorting('title')}
           >
             Title
-            <ChevronsUpDown className="ml-2 h-4 w-4" />
+            <ChevronsUpDown className='ml-2 h-4 w-4' />
           </Button>
-        )
+        );
       },
     },
     {
@@ -139,14 +122,14 @@ export const DataMappingTab = forwardRef((_, ref) => {
       header: () => {
         return (
           <Button
-            className="w-full flex justify-between items-center p-0"
-            variant="ghost"
+            className='w-full flex justify-between items-center p-0'
+            variant='ghost'
             onClick={() => dataTableRef.current?.setSorting('description')}
           >
             Description
-            <ChevronsUpDown className="ml-2 h-4 w-4" />
+            <ChevronsUpDown className='ml-2 h-4 w-4' />
           </Button>
-        )
+        );
       },
     },
     {
@@ -155,14 +138,14 @@ export const DataMappingTab = forwardRef((_, ref) => {
       header: () => {
         return (
           <Button
-            className="w-full flex justify-between items-center p-0"
-            variant="ghost"
+            className='w-full flex justify-between items-center p-0'
+            variant='ghost'
             onClick={() => dataTableRef.current?.setSorting('department')}
           >
-           Department
-            <ChevronsUpDown className="ml-2 h-4 w-4" />
+            Department
+            <ChevronsUpDown className='ml-2 h-4 w-4' />
           </Button>
-        )
+        );
       },
     },
     {
@@ -171,14 +154,14 @@ export const DataMappingTab = forwardRef((_, ref) => {
       header: () => {
         return (
           <Button
-            className="w-full flex justify-between items-center p-0"
-            variant="ghost"
+            className='w-full flex justify-between items-center p-0'
+            variant='ghost'
             onClick={() => dataTableRef.current?.setSorting('dataSubjectType')}
           >
             Data Subject Type
-            <ChevronsUpDown className="ml-2 h-4 w-4" />
+            <ChevronsUpDown className='ml-2 h-4 w-4' />
           </Button>
-        )
+        );
       },
     },
     {
@@ -186,10 +169,22 @@ export const DataMappingTab = forwardRef((_, ref) => {
       header: '',
       cell: ({ row }) => (
         <div className='flex items-center gap-2'>
-          <DataMappingEditDrawer data={dataGateway()} id={row.original.id} />
+          <div
+            className='p-3 cursor-pointer hover:border-watermark rounded-md hover:underline'
+            onClick={() => {
+              setCurrentReport(row.original);
+              setOpenEditDrawer(true);
+            }}
+          >
+            <Pencil className='h-4 w-4' />
+          </div>
           <div
             className='p-3 cursor-pointer hover:border-destructive rounded-md hover:underline'
-            onClick={() => handleDeleteRow(row.original.id)}
+            // eslint-disable-next-line max-statements-per-line
+            onClick={() => {
+              setCurrentReport(row.original);
+              setOpenDeleteDialog(true);
+            }}
           >
             <Trash className='h-4 w-4 text-destructive' />
           </div>
@@ -227,6 +222,12 @@ export const DataMappingTab = forwardRef((_, ref) => {
       <div className='h-[calc(100%-2.5rem)] bg-white border rounded-md p-6'>
         <DataTable ref={dataTableRef} columns={columns} data={dataGateway()} />
       </div>
+      <DataMappingDeleteDialog
+        currentReport={currentReport}
+        isOpen={openDeleteDialog}
+        setIsOpen={setOpenDeleteDialog}
+      />
+      <DataMappingEditDrawer data={currentReport} isOpen={openEditDrawer} setIsOpen={setOpenEditDrawer} />
     </div>
   );
 });

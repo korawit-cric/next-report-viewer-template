@@ -30,54 +30,51 @@ import { z } from 'zod';
 
 // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
 export const DataMappingEditDrawer = ({
-  id,
   data,
+  isOpen,
+  setIsOpen,
 }: {
-  id: number;
-  data: LocalReportStore[] | ReportRouterOutput['getReport'];
+  isOpen: boolean;
+  setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  data: LocalReportStore | ReportRouterOutput['getReport'][number] | null;
 }) => {
-  const prevData = data.find((row) => row.id === id);
+  const prevData = data;
   const utils = api.useUtils();
   const { data: session } = useSession();
-  const {  updateReport: updateLocalReport} = useLocalReportStore();
+  const { updateReport: updateLocalReport } = useLocalReportStore();
   const { updateReport: updateDbReport } = useDbReport().updateReportMutation();
   const { openLoadingToast, closeLoadingToast, openErrorToast } = useLoading();
 
-  const handleEdit = (form: NewDataSchemaType & {id: number}) => {
+  const handleEdit = (form: NewDataSchemaType & { id: number }) => {
     if (session?.user.isGuest) {
       try {
         openLoadingToast();
-        updateLocalReport(form.id,form);
+        updateLocalReport(form.id, form);
       } catch (error) {
         openErrorToast('Error creating report!');
       } finally {
-        setTimeout(() => {
-          closeLoadingToast();
-        }, 1000);
+        closeLoadingToast();
 
         return;
       }
     }
 
     openLoadingToast();
-    updateDbReport(
-      form,
-      {
-        onSuccess: () => {
-          closeLoadingToast();
-          utils.report.invalidate();
-        },
-        onError: () => {
-          openErrorToast('Error creating report!');
-        },
+    updateDbReport(form, {
+      onSuccess: () => {
+        closeLoadingToast();
+        utils.report.invalidate();
       },
-    );
+      onError: () => {
+        openErrorToast('Error creating report!');
+      },
+    });
 
     return;
   };
 
   return (
-    <Sheet>
+    <Sheet open={isOpen} onOpenChange={setIsOpen}>
       <SheetTrigger asChild>
         <div className='p-3 cursor-pointer hover:border-watermark rounded-md hover:underline'>
           <Pencil className='h-4 w-4' />
