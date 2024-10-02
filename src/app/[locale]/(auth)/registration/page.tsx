@@ -1,8 +1,8 @@
 'use client';
 
 /* eslint-disable react/jsx-max-depth */
-import { CustomInput } from '@/components/form/custom-input';
-import FormWrapper from '@/components/form/form-wrapper';
+import { FormInput } from '@/components/form/form-input';
+import { FormWrapper } from '@/components/form/form-wrapper';
 import { Button } from '@/components/shadcn/ui/button';
 import {
   Card,
@@ -78,11 +78,11 @@ const RegistrationPage = () => {
         >
           <div className='grid'>
             <div className='grid grid-cols-2 gap-4'>
-              <CustomInput label='First name' name='firstName' type='text' />
-              <CustomInput label='Last name' name='lastName' type='text' />
+              <FormInput label='First name' name='firstName' type='text' />
+              <FormInput label='Last name' name='lastName' type='text' />
             </div>
-            <CustomInput label='Email' name='email' type='email' />
-            <CustomInput label='Password' name='password' type='password' />
+            <FormInput label='Email' name='email' type='email' />
+            <FormInput label='Password' name='password' type='password' />
             <Button className='w-full' type='submit'>
               Create an account
             </Button>
