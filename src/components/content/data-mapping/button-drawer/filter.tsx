@@ -49,7 +49,7 @@ export const DataMappingFilterDrawer = ({
         <Button variant={'outline'}>
           <div className='flex gap-1 justify-center items-center'>
             <ListFilter className='w-4 h-4' />
-            <p>Filter</p>
+            <p className='hidden sm:block'>Filter</p>
           </div>
         </Button>
       </SheetTrigger>
@@ -65,7 +65,7 @@ export const DataMappingFilterDrawer = ({
             <div className='flex justify-between items-center h-16 border-b p-6'>
               <div className='flex gap-2 justify-center items-center'>
                 <ListFilter className='w-4 h-4' />
-                <p className='hidden sm:block'>Filter</p>
+                <p>Filter</p>
               </div>
               <div
                 className='flex rounded-md gap-3'
