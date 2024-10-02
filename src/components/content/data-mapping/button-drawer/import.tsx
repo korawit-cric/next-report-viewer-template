@@ -16,7 +16,7 @@ export const DataMappingImportDrawer = () => {
         <Button variant={'outline'}>
           <div className='flex gap-1 justify-center items-center'>
             <ArrowDownToLine className='w-4 h-4' />
-            <p className='hidden sm:block'>Import</p>
+            <p>Import</p>
           </div>
         </Button>
       </SheetTrigger>
