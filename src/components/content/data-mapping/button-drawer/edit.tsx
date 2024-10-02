@@ -7,7 +7,6 @@ import { Button } from '@/components/shadcn/ui/button';
 import { SelectItem as CustomSelectItem } from '@/components/shadcn/ui/select';
 import {
   Sheet,
-  SheetTrigger,
   SheetContent,
   SheetClose,
   SheetTitle,
@@ -23,7 +22,6 @@ import {
   useLocalReportStore,
   type LocalReportStore,
 } from '@/store/local-report-store';
-import { Pencil } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import React from 'react';
 import { z } from 'zod';
