@@ -16,19 +16,6 @@ datasource db {
     url      = env("DATABASE_URL")
 }
 
-model Task {
-    id        Int      @id @default(autoincrement())
-    title     String?
-    completed Boolean
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
-
-    createdBy   User   @relation(fields: [createdById], references: [id])
-    createdById String
-
-    @@index([title])
-}
-
 // Necessary for Next auth
 model Account {
     id                String  @id @default(cuid())
@@ -65,7 +52,14 @@ model User {
     image         String?
     accounts      Account[]
     sessions      Session[]
-    task          Task[]
+
+    // Current
+    report       Report[]
+
+    // Added
+    task         Task[]
+    LocationCard LocationCard[]
+
     // Unused
     Post Post[]
 }
@@ -78,7 +72,53 @@ model VerificationToken {
     @@unique([identifier, token])
 }
 
-// Unused
+// Current
+model Report {
+    id              Int      @id @default(autoincrement())
+    createdAt       DateTime @default(now())
+    updatedAt       DateTime @updatedAt
+    title           String
+    description     String
+    department      String
+    dataSubjectType String?
+
+    createdBy   User   @relation(fields: [createdById], references: [id])
+    createdById String
+
+    @@index([title])
+}
+
+// Added
+model LocationCard {
+    id             Int      @id @default(autoincrement())
+    createdAt      DateTime @default(now())
+    updatedAt      DateTime @updatedAt
+    placeId        String
+    displayPlace   String
+    displayAddress String
+    lat            String
+    lon            String
+
+    createdBy   User   @relation(fields: [createdById], references: [id])
+    createdById String
+
+    @@index([placeId])
+}
+
+model Task {
+    id        Int      @id @default(autoincrement())
+    title     String?
+    completed Boolean
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    createdBy   User   @relation(fields: [createdById], references: [id])
+    createdById String
+
+    @@index([title])
+}
+
+// Unused (Kept for test purpose)
 model Post {
     id        Int      @id @default(autoincrement())
     name      String
@@ -90,4 +130,3 @@ model Post {
 
     @@index([name])
 }
-

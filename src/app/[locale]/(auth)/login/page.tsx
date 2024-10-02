@@ -147,10 +147,10 @@ const LoginPage = () => {
               Login with Google
             </Button>
           </div>
-          <div className='mt-2 text-center text-sm text-red-500'>
+          {/* <div className='mt-2 text-center text-sm text-red-500'>
             * To use the app as full-stack app with credential/google auth,
             database and env are required to be set up.
-          </div>
+          </div> */}
         </div>
         <div className='mt-4 text-center text-sm'>
           or use local storage and client store instead,

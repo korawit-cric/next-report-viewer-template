@@ -2,12 +2,12 @@ import React from 'react';
 import { Header } from '@/components/navigation/header';
 import { SideBar } from '@/components/navigation/sidebar';
 
-type AuthLayoutProps = {
+type ProtectedLayoutProps = {
   // ...
   children: React.ReactNode;
 };
 
-const ProtectedLayout = ({ children }: AuthLayoutProps): JSX.Element => {
+const ProtectedLayout = ({ children }: ProtectedLayoutProps): JSX.Element => {
   return (
     <div className='flex min-h-screen w-full flex-col'>
       <div className='flex flex-col flex-1 bg-background overflow-auto'>

@@ -3,7 +3,6 @@
 import React, { forwardRef, useImperativeHandle, useState } from 'react';
 import type {
   ColumnDef,
-  ColumnFiltersState,
   SortingState,
   VisibilityState,
 } from '@tanstack/react-table';
@@ -23,6 +22,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/shadcn/ui/table';
+import { useFilterStore } from '@/store/filter-store';
 
 interface DataTableProps<TData> {
   columns: ColumnDef<TData>[];
@@ -42,11 +42,14 @@ export const DataTable = forwardRef(
       setActionVisibility: (coulumId: string, visibility: boolean) => void;
     }>,
   ) => {
+    const { columnFilters, setColumnFilters} = useFilterStore()
+
     const [columnVisibility, setColumnVisibility] = useState<VisibilityState>(
       {},
     );
-    const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+    // const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
     const [sorting, setSorting] = React.useState<SortingState>([])
+
 
     // ! IMPORTANT: getFilteredRowModel: getFilteredRowModel(), and map from it for filtered data
     const table = useReactTable({

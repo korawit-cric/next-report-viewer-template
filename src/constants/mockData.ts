@@ -47,37 +47,37 @@ export const mockData = [
       department: 'Human Resources',
       dataSubjectType: 'Employees',
     },
-    {
-      id: 7,
-      title: 'Marketing Survey Results',
-      description:
-        'Survey results from marketing campaigns focused on student engagement.',
-      department: 'Marketing',
-      dataSubjectType: 'Students',
-    },
-    {
-      id: 8,
-      title: 'IT Project Roadmap',
-      description:
-        'Confidential plans for upcoming IT projects, including timelines and strategies.',
-      department: 'IT/IS',
-      dataSubjectType: 'Faculty Staff',
-    },
-    {
-      id: 9,
-      title: 'Student Enrollment Statistics',
-      description:
-        'Data on student enrollment rates, demographics, and trends.',
-      department: 'Admission',
-      dataSubjectType: 'Students',
-    },
-    {
-      id: 10,
-      title: 'HR Policies and Procedures',
-      description:
-        'Comprehensive list of HR policies and procedures for employees.',
-      department: 'Human Resources',
-      dataSubjectType: 'Employees',
-    },
+    // {
+    //   id: 7,
+    //   title: 'Marketing Survey Results',
+    //   description:
+    //     'Survey results from marketing campaigns focused on student engagement.',
+    //   department: 'Marketing',
+    //   dataSubjectType: 'Students',
+    // },
+    // {
+    //   id: 8,
+    //   title: 'IT Project Roadmap',
+    //   description:
+    //     'Confidential plans for upcoming IT projects, including timelines and strategies.',
+    //   department: 'IT/IS',
+    //   dataSubjectType: 'Faculty Staff',
+    // },
+    // {
+    //   id: 9,
+    //   title: 'Student Enrollment Statistics',
+    //   description:
+    //     'Data on student enrollment rates, demographics, and trends.',
+    //   department: 'Admission',
+    //   dataSubjectType: 'Students',
+    // },
+    // {
+    //   id: 10,
+    //   title: 'HR Policies and Procedures',
+    //   description:
+    //     'Comprehensive list of HR policies and procedures for employees.',
+    //   department: 'Human Resources',
+    //   dataSubjectType: 'Employees',
+    // },
   ];
   

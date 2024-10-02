@@ -13,29 +13,68 @@ import {
   SheetTitle,
 } from '@/components/shadcn/ui/sheet';
 import { departmentOptions, dataSubjectTypeOptions } from '@/constants/role';
+import { useDbReport } from '@/hooks/report/use-report';
+import { useLoading } from '@/hooks/utils/use-loading';
+import { api } from '@/libs/trpc/react';
+import type { NewDataSchemaType } from '@/schema/new-data-schema';
+import { newDataSchema } from '@/schema/new-data-schema';
+import type { ReportRouterOutput } from '@/server/api/routers/report';
+import {
+  useLocalReportStore,
+  type LocalReportStore,
+} from '@/store/local-report-store';
 import { Pencil } from 'lucide-react';
+import { useSession } from 'next-auth/react';
 import React from 'react';
 import { z } from 'zod';
 
-export const DataMappingEditDrawer = ({ id }: { id: number }) => {
+// eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
+export const DataMappingEditDrawer = ({
+  id,
+  data,
+}: {
+  id: number;
+  data: LocalReportStore[] | ReportRouterOutput['getReport'];
+}) => {
+  const prevData = data.find((row) => row.id === id);
+  const utils = api.useUtils();
+  const { data: session } = useSession();
+  const {  updateReport: updateLocalReport} = useLocalReportStore();
+  const { updateReport: updateDbReport } = useDbReport().updateReportMutation();
+  const { openLoadingToast, closeLoadingToast, openErrorToast } = useLoading();
 
-  const handleEdit = (
-    _id: number,
-    // data: Record<string, any>,
-    // event?: React.BaseSyntheticEvent,
-  ) => {
-    // TODO: Implement edit logic
-    // eslint-disable-next-line no-console
-    console.log('Edit:', _id);
-    // Add your submit logic here
+  const handleEdit = (form: NewDataSchemaType & {id: number}) => {
+    if (session?.user.isGuest) {
+      try {
+        openLoadingToast();
+        updateLocalReport(form.id,form);
+      } catch (error) {
+        openErrorToast('Error creating report!');
+      } finally {
+        setTimeout(() => {
+          closeLoadingToast();
+        }, 1000);
+
+        return;
+      }
+    }
+
+    openLoadingToast();
+    updateDbReport(
+      form,
+      {
+        onSuccess: () => {
+          closeLoadingToast();
+          utils.report.invalidate();
+        },
+        onError: () => {
+          openErrorToast('Error creating report!');
+        },
+      },
+    );
+
+    return;
   };
-
-  const newDataSchema = z.object({
-    title: z.string().min(1, 'Title is required'),
-    description: z.string().min(1, 'Description is required'),
-    department: z.string().min(1, 'Department is required'),
-    dataSubjectType: z.string().optional(),
-  });
 
   return (
     <Sheet>
@@ -45,7 +84,14 @@ export const DataMappingEditDrawer = ({ id }: { id: number }) => {
         </div>
       </SheetTrigger>
       <SheetContent>
-        <FormWrapper schema={newDataSchema} onSubmit={() => handleEdit(id)}>
+        <FormWrapper<NewDataSchemaType & { id: number }, any>
+          defaultValues={{
+            ...prevData,
+            dataSubjectType: prevData?.dataSubjectType ?? undefined,
+          }}
+          schema={newDataSchema.extend({ id: z.number() })}
+          onSubmit={handleEdit}
+        >
           <SheetTitle>
             <div className='flex justify-between items-center h-16 border-b p-6 '>
               <p className='text-md font-semibold'>Edit</p>
@@ -58,10 +104,11 @@ export const DataMappingEditDrawer = ({ id }: { id: number }) => {
                     Cancel
                   </Button>
                 </SheetClose>
-                <Button className='max-w-16' type='submit'>
-                  {' '}
-                  Save{' '}
-                </Button>
+                <SheetClose asChild>
+                  <Button className='max-w-16' type='submit'>
+                    Save
+                  </Button>
+                </SheetClose>
               </div>
             </div>
           </SheetTitle>
@@ -78,8 +125,8 @@ export const DataMappingEditDrawer = ({ id }: { id: number }) => {
               ))}
               {/* FOR FURTHER ROLE CRUD IMPLEMENTATION */}
               {/* <div className='py-2 text-primary flex justify-center items-center text-sm font-normal border-t cursor-pointer hover:underline'>
-      + Add Department
-    </div> */}
+                + Add Department
+              </div> */}
             </CustomSelect>
 
             {/* Data Subject Type Select */}
@@ -95,8 +142,8 @@ export const DataMappingEditDrawer = ({ id }: { id: number }) => {
               ))}
               {/* FOR FURTHER ROLE CRUD IMPLEMENTATION */}
               {/* <div className='py-2 text-primary flex justify-center items-center text-sm font-normal border-t cursor-pointer hover:underline'>
-      + Add Data Subject Type
-    </div> */}
+                + Add Data Subject Type
+              </div> */}
             </CustomSelect>
           </div>
         </FormWrapper>

@@ -11,6 +11,7 @@ import {
   SheetTitle,
 } from '@/components/shadcn/ui/sheet';
 import { dataSubjectTypeOptions, departmentOptions } from '@/constants/role';
+import { useFilterStore } from '@/store/filter-store';
 import type { ColumnFiltersState } from '@tanstack/react-table';
 import { ListFilter } from 'lucide-react';
 import React from 'react';
@@ -21,6 +22,7 @@ export const DataMappingFilterDrawer = ({
 }: {
   onMultipleCheckBoxFilters: (columnFiltersState: ColumnFiltersState) => void;
 }) => {
+  const { columnFilters, setColumnFilters } = useFilterStore();
   // Schema with arrays to handle multiple checkbox selections
   const filterFormSchema = z.object({
     search: z.string().optional(),
@@ -30,6 +32,7 @@ export const DataMappingFilterDrawer = ({
 
   type FilterFormType = z.infer<typeof filterFormSchema>;
 
+
   // Handle form submission
   const onSubmit = (data: FilterFormType) => {
     const arrangedFilterData = [
@@ -38,6 +41,7 @@ export const DataMappingFilterDrawer = ({
       { id: 'department', value: data.department },
       { id: 'dataSubjectType', value: data.dataSubjectType },
     ];
+    setColumnFilters(arrangedFilterData);
     onMultipleCheckBoxFilters(arrangedFilterData);
   };
 
@@ -52,7 +56,13 @@ export const DataMappingFilterDrawer = ({
         </Button>
       </SheetTrigger>
       <SheetContent>
-        <FormWrapper schema={filterFormSchema} onSubmit={onSubmit}>
+        <FormWrapper defaultValues={{
+          search: columnFilters.find((filter) => filter.id === 'title')?.value as string || '',
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+          department:  columnFilters.find((filter) => filter.id === 'department')?.value as string[] || [],
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+          dataSubjectType:  columnFilters.find((filter) => filter.id === 'dataSubjectType')?.value as string[] || [],
+        }} schema={filterFormSchema} onSubmit={onSubmit}>
           <SheetTitle>
             <div className='flex justify-between items-center h-16 border-b p-6'>
               <div className='flex gap-2 justify-center items-center'>
@@ -66,9 +76,11 @@ export const DataMappingFilterDrawer = ({
                 <SheetClose asChild>
                   <Button variant={'ghost'}>Cancel</Button>
                 </SheetClose>
-                <Button className='max-w-16' type='submit'>
-                  Filter
-                </Button>
+                <SheetClose asChild>
+                  <Button className='max-w-16' type='submit'>
+                    Filter
+                  </Button>
+                </SheetClose>
               </div>
             </div>
           </SheetTitle>

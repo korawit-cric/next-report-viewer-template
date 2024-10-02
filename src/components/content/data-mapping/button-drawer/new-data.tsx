@@ -1,3 +1,5 @@
+'use client';
+
 /* eslint-disable react/jsx-max-depth */
 import { CustomInput } from '@/components/form/custom-input';
 import { CustomSelect } from '@/components/form/custom-select';
@@ -13,26 +15,52 @@ import {
   SheetTitle,
 } from '@/components/shadcn/ui/sheet';
 import { departmentOptions, dataSubjectTypeOptions } from '@/constants/role';
+import { useDbReport } from '@/hooks/report/use-report';
+import { useLoading } from '@/hooks/utils/use-loading';
+import { api } from '@/libs/trpc/react';
+import type { NewDataSchemaType } from '@/schema/new-data-schema';
+import { newDataSchema } from '@/schema/new-data-schema';
+import { useLocalReportStore } from '@/store/local-report-store';
 import { Plus } from 'lucide-react';
+import { useSession } from 'next-auth/react';
 import React from 'react';
-import { z } from 'zod';
 
 export const DataMappingNewDataDrawer = () => {
-  const handleSubmit = () =>
-    // data: Record<string, any>,
-    // event?: React.BaseSyntheticEvent,
-    {
-      // TODO: Implement submit logic
-      // console.log('Form submitted with data:', data);
-      // Add your submit logic here
-    };
+  const utils = api.useUtils();
+  const { data: session } = useSession();
+  const { addReport } = useLocalReportStore();
+  const { createReport } = useDbReport().createReportMutation();
+  const { openLoadingToast, closeLoadingToast, openErrorToast } = useLoading();
 
-  const newDataSchema = z.object({
-    title: z.string().min(1, 'Title is required'),
-    description: z.string().min(1, 'Description is required'),
-    department: z.string().min(1, 'Department is required'),
-    dataSubjectType: z.string().optional(),
-  });
+  const handleSubmit = (form: NewDataSchemaType) => {
+    if (session?.user.isGuest) {
+      try {
+        openLoadingToast();
+
+        addReport(form);
+      } catch (error) {
+        openErrorToast(`Error creating report!`);
+      } finally {
+        closeLoadingToast();
+
+        return;
+      }
+    }
+
+    openLoadingToast();
+
+    createReport(form, {
+      onSuccess: () => {
+        utils.report.invalidate();
+        closeLoadingToast();
+      },
+      onError: () => {
+        openErrorToast(`Error creating report!`);
+      },
+    });
+
+    return;
+  };
 
   return (
     <Sheet>
@@ -45,7 +73,10 @@ export const DataMappingNewDataDrawer = () => {
         </Button>
       </SheetTrigger>
       <SheetContent>
-        <FormWrapper schema={newDataSchema} onSubmit={handleSubmit}>
+        <FormWrapper<NewDataSchemaType, typeof newDataSchema>
+          schema={newDataSchema}
+          onSubmit={handleSubmit}
+        >
           <SheetTitle>
             <div className='flex justify-between items-center h-16 border-b p-6 '>
               <p className='text-md font-semibold'>New Data</p>
@@ -58,9 +89,11 @@ export const DataMappingNewDataDrawer = () => {
                     Cancel
                   </Button>
                 </SheetClose>
-                <Button className='max-w-16' type='submit'>
-                  Save
-                </Button>
+                <SheetClose asChild>
+                  <Button className='max-w-16' type='submit'>
+                    Save
+                  </Button>
+                </SheetClose>
               </div>
             </div>
           </SheetTitle>

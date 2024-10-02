@@ -11,7 +11,11 @@ import { ChevronsUpDown, Eye, Pencil, Trash } from 'lucide-react';
 import type { ColumnDef, ColumnFiltersState } from '@tanstack/react-table';
 import { DataTable } from '@/components/custom/data-table';
 import { DataMappingEditDrawer } from '@/components/content/data-mapping/button-drawer/edit';
-import { mockData } from '@/constants/mockData';
+import { useDbReport } from '@/hooks/report/use-report';
+import { useSession } from 'next-auth/react';
+import { useLocalReportStore } from '@/store/local-report-store';
+import { useLoading } from '@/hooks/utils/use-loading';
+import { api } from '@/libs/trpc/react';
 
 type ViewMode = 'edit' | 'visualize';
 
@@ -24,6 +28,21 @@ interface MockData {
 }
 
 export const DataMappingTab = forwardRef((_, ref) => {
+  const utils = api.useUtils();
+  const { data: session } = useSession();
+  const { reports, removeReport: deleteLocalReport } = useLocalReportStore();
+  const { data } = useDbReport().getReport();
+  const { deleteReport: deleteDbReport } = useDbReport().deleteReportMutation();
+  const { openLoadingToast, closeLoadingToast, openErrorToast } = useLoading()
+
+  const dataGateway = () => {
+    if(session?.user.isGuest) {
+      return reports
+    }
+
+    return data || [];
+  };
+
   const [viewMode, setViewMode] = useState<ViewMode>('edit');
   const dataTableRef = useRef<{
     setActionVisibility: (columnId: string, visibility: boolean) => void;
@@ -73,9 +92,28 @@ export const DataMappingTab = forwardRef((_, ref) => {
     };
 
   const handleDeleteRow = (id: number) => {
-    // TODO: Implement delete logic
-    // eslint-disable-next-line no-console
-    console.log('Delete row:', id);
+    if (session?.user.isGuest) {
+      try {
+        openLoadingToast();
+
+       deleteLocalReport(id);
+      } catch (error) {
+        openErrorToast('Error deleting report!');
+      } finally {
+        closeLoadingToast();
+
+        return;
+      }
+    }
+
+    deleteReport: deleteDbReport({id}, {
+      onSuccess: () => {
+        utils.report.invalidate();
+      },
+      onError: () => {
+        openErrorToast(`Error deleting report!`);
+      },
+    });
   };
 
   const columns: ColumnDef<MockData>[] = [
@@ -148,7 +186,7 @@ export const DataMappingTab = forwardRef((_, ref) => {
       header: '',
       cell: ({ row }) => (
         <div className='flex items-center gap-2'>
-          <DataMappingEditDrawer id={row.original.id} />
+          <DataMappingEditDrawer data={dataGateway()} id={row.original.id} />
           <div
             className='p-3 cursor-pointer hover:border-destructive rounded-md hover:underline'
             onClick={() => handleDeleteRow(row.original.id)}
@@ -187,7 +225,7 @@ export const DataMappingTab = forwardRef((_, ref) => {
         </Button>
       </div>
       <div className='h-[calc(100%-2.5rem)] bg-white border rounded-md p-6'>
-        <DataTable ref={dataTableRef} columns={columns} data={mockData} />
+        <DataTable ref={dataTableRef} columns={columns} data={dataGateway()} />
       </div>
     </div>
   );
