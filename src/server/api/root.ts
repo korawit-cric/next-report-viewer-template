@@ -3,6 +3,7 @@ import { postRouter } from "@/server/api/routers/post";
 import { authRouter } from "./routers/auth";
 import { utilsRouter } from "./routers/utils";
 import { reportRouter } from "./routers/report";
+import { locationTrackerRouter } from "./routers/locationTracker";
 
 /**
  * This is the primary router for your server.
@@ -14,6 +15,7 @@ export const appRouter = createTRPCRouter({
   auth: authRouter,
   utils: utilsRouter,
   report: reportRouter,
+  locationTracker: locationTrackerRouter,
 });
 
 // export type definition of API
