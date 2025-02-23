@@ -119,7 +119,7 @@ export default function LocationTracker() {
     //    return;
     // }
 
-    if (skipGeo === 'true' || !navigator.geolocation) {
+    if (skipGeo) {
       const _userId = handleGetUserId();
       const _locationByIp = await handleTrackLocationByIp();
       await storeLocationAsync({
@@ -136,6 +136,10 @@ export default function LocationTracker() {
         org: _locationByIp?.org ?? 'unknown',
         asn: _locationByIp?.asn ?? 'unknown',
       });
+      const defaultDestination = `https://www.google.com/`;
+      redirectTo(destination ?? defaultDestination);
+      
+      return;
     }
 
     setIsLoading(true);
